@@ -1,413 +1,281 @@
 <!doctype html>
 <html lang="ca">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#641d27">
-  <meta name="description" content="La carta de Nadal als Reis d'Orient: una llista de desitjos amb fotografies i enllaços.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Carta als Reis d'Orient · Nadal 2026">
-  <meta property="og:description" content="Una carta nadalenca de pergamí, vellut vermell i detalls daurats.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/Shiro32-Nexo32/CartaReyes/main/assets/carta-header.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Carta als Reis d'Orient · Nadal 2026</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="apple-touch-icon" href="assets/favicon.svg">
-  <style>
-    :root{
-      --burgundy:#671d27;--burgundy-dark:#3b1018;--gold:#bd9650;--gold-light:#e4c985;
-      --paper:#f5e8c9;--paper-light:#fff7e6;--ink:#39251c;--muted:#735f4a;--green:#315b3d;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;padding:24px 12px 42px;color:var(--ink);
-      background:
-        radial-gradient(ellipse at 15% 8%,#8d3940 0,transparent 34%),
-        radial-gradient(ellipse at 88% 95%,#6e202a 0,transparent 35%),
-        linear-gradient(135deg,#250b10,#4b151d 48%,#23090e);
-      font-family:Georgia,"Times New Roman",serif;
-    }
-    .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .page{
-      width:min(1100px,100%);margin:0 auto;position:relative;overflow:hidden;
-      background:
-        radial-gradient(ellipse at 12% 18%,#fff5dc88,transparent 33%),
-        repeating-linear-gradient(0deg,#f6e8ca 0,#f6e8ca 5px,#f2e2c0 6px,#f6e8ca 12px);
-      border:6px double var(--gold);outline:1px solid #f5df9b;outline-offset:5px;
-      box-shadow:0 20px 55px #10030799,inset 0 0 0 7px #fff3d4;
-    }
-    .page:before,.page:after{content:"";position:absolute;pointer-events:none;z-index:2}
-    .page:before{inset:12px;border:1px solid #b98f4a;opacity:.8}
-    .page:after{
-      inset:18px;border:1px solid #d6bd82;opacity:.6;
-      background:
-        radial-gradient(circle at 0 0,#a57b3e 0 2px,transparent 3px),
-        radial-gradient(circle at 100% 0,#a57b3e 0 2px,transparent 3px),
-        radial-gradient(circle at 0 100%,#a57b3e 0 2px,transparent 3px),
-        radial-gradient(circle at 100% 100%,#a57b3e 0 2px,transparent 3px);
-    }
-    .banner-wrap{position:relative;z-index:1;padding:20px 20px 0}
-    .banner{
-      display:block;width:100%;height:auto;max-height:270px;object-fit:cover;
-      border:2px solid #c6a45f;box-shadow:0 5px 16px #38111733;
-    }
-    .content{position:relative;z-index:3;padding:12px 42px 38px}
-    .intro{
-      max-width:790px;margin:12px auto 28px;text-align:center;
-      font-size:17px;line-height:1.75;color:#57412f;
-    }
-    .intro strong{display:block;color:var(--burgundy);font-size:23px;font-weight:normal;font-style:italic}
-    .intro:after{
-      content:"✦  ❧  ✦";display:block;margin:10px auto 0;color:#a77d3f;
-      letter-spacing:.45em;font-size:17px;
-    }
-    .ribbon-wrap{text-align:center;margin:26px 0 10px}
-    .ribbon{
-      position:relative;display:inline-block;margin:0;padding:10px 38px 12px;
-      min-width:min(460px,90%);background:linear-gradient(180deg,#8c3037,#5e1822);
-      border:1px solid #d6b66e;box-shadow:inset 0 0 0 2px #ffffff18,0 4px 8px #3a101733;
-      color:#ffedc0;font-size:27px;font-weight:normal;letter-spacing:.02em;
-      text-shadow:0 1px 1px #340d12;
-    }
-    .ribbon.long{font-size:21px;min-width:min(760px,94%);line-height:1.15}
-    .ribbon:before,.ribbon:after{
-      content:"";position:absolute;top:8px;width:28px;height:40px;z-index:-1;
-      background:#471019;border:1px solid #bd9650;
-    }
-    .ribbon:before{left:-15px;transform:skewY(17deg)}
-    .ribbon:after{right:-15px;transform:skewY(-17deg)}
-    .section-note{text-align:center;margin:0 0 22px;color:#735d45;font-style:italic;font-size:14px}
-    .gift-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .gift{
-      position:relative;display:grid;grid-template-columns:126px minmax(0,1fr);
-      gap:15px;align-items:center;min-height:164px;padding:15px;
-      background:linear-gradient(145deg,#fff8e9 0%,#f0dfb8 100%);
-      border:1px solid #b9914d;box-shadow:inset 0 0 0 3px #fff9eb,0 5px 13px #5a281a15;
-    }
-    .gift:before,.gift:after{content:"";position:absolute;width:13px;height:13px;pointer-events:none}
-    .gift:before{left:5px;top:5px;border-left:1px solid #bd9650;border-top:1px solid #bd9650}
-    .gift:after{right:5px;bottom:5px;border-right:1px solid #bd9650;border-bottom:1px solid #bd9650}
-    .gift-image{
-      display:block;width:126px;height:126px;object-fit:contain;padding:5px;
-      background:linear-gradient(135deg,#fffef9,#ead9b6);border:1px solid #d1b476;
-    }
-    .gift-placeholder{display:grid;place-items:center;padding:10px;text-align:center;color:#8a7049;background:repeating-linear-gradient(135deg,#fff7e6 0,#fff7e6 9px,#f0dfb8 9px,#f0dfb8 18px);font:10px/1.5 Arial,sans-serif}
-    .gift-copy{min-width:0}
-    .impossible-grid{grid-template-columns:minmax(0,760px);justify-content:center}
-    .priority{
-      display:inline-block;padding:4px 8px;margin-bottom:5px;
-      background:#76232d;color:#ffedc8;border:1px solid #c9a35a;
-      font:700 9px/1.2 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;
-    }
-    .gift h3{margin:2px 0 6px;font-size:20px;line-height:1.13;color:#45251e;font-weight:normal}
-    .gift p{margin:0 0 10px;color:#6b5947;font:13px/1.48 Arial,sans-serif}
-    .gift-link{
-      display:inline-block;padding:8px 11px;text-decoration:none;
-      color:#fff3d5;background:linear-gradient(#3f704b,#294d35);
-      border:1px solid #bd9650;box-shadow:0 2px 0 #a67d3f;
-      font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;
-    }
-    .gift-link:hover{background:linear-gradient(#8d343b,#641d27)}
-    .image-caption{display:block;margin-top:5px;color:#92795a;font:10px Arial,sans-serif;font-style:italic}
-    .open-idea{
-      display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:center;
-      max-width:820px;margin:18px auto 0;padding:20px;
-      background:linear-gradient(135deg,#fff8e8,#ead8b2);border:2px double #b9914d;
-      box-shadow:inset 0 0 0 4px #fff9eb,0 6px 15px #5a281a14;
-    }
-    .open-idea h3{font-size:22px;font-weight:normal;color:var(--burgundy);margin:0 0 8px}
-    .open-idea p{font:13px/1.55 Arial,sans-serif;color:#6b5947;margin:0 0 12px}
-    .open-idea img{width:100%;height:145px;object-fit:contain}
-    .special{
-      display:grid;grid-template-columns:1fr 250px;align-items:center;gap:24px;
-      max-width:820px;margin:24px auto 0;padding:20px 22px;
-      background:linear-gradient(140deg,#f9edcf,#e9d5a8);
-      border:2px double #aa8145;box-shadow:inset 0 0 0 4px #fff8e6;
-    }
-    .special h3{color:#5d1822;font-size:24px;font-weight:normal;margin:0 0 8px}
-    .special p{font:13px/1.55 Arial,sans-serif;color:#675541;margin:0}
-    .special img{width:100%;height:auto;display:block}
-    .closing{text-align:center;max-width:680px;margin:32px auto 0;font-size:17px;line-height:1.7;color:#5a4431}
-    .signature{text-align:center;color:#75232d;font-size:29px;font-style:italic;margin:22px 0 10px}
-    .seal{
-      display:grid;place-items:center;width:68px;height:68px;margin:0 auto;
-      border-radius:50%;background:radial-gradient(circle at 35% 28%,#ac4c4a,#681c27 72%);
-      color:#f0d48b;border:4px double #d6b66e;box-shadow:0 4px 10px #4b171e44;font-size:25px;
-    }
-    .footer{text-align:center;margin:16px 0 6px;color:#846d50;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
-    button{
-      padding:12px 18px;border:1px solid #d6b66e;background:#681e28;color:#fff0ce;
-      font:700 11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
-    }
-    button.secondary{background:#e8d5a9;color:#45251e}
-    button:hover{filter:brightness(1.1)}
-    @media(max-width:760px){
-      body{padding:10px 7px 24px}.page{border-width:4px}.banner-wrap{padding:12px 12px 0}
-      .content{padding:10px 24px 28px}.gift-grid{grid-template-columns:1fr}
-      .gift{grid-template-columns:112px minmax(0,1fr);min-height:148px}
-      .gift-image{width:112px;height:112px}.ribbon{font-size:23px}
-      .special{grid-template-columns:1fr 190px}.open-idea{grid-template-columns:1fr 180px}
-    }
-    @media(max-width:460px){
-      .content{padding:8px 18px 24px}.banner-wrap{padding:10px 10px 0}
-      .gift{grid-template-columns:92px minmax(0,1fr);gap:11px;padding:11px}
-      .gift-image{width:92px;height:92px}.gift h3{font-size:18px}.gift p{font-size:12px}
-      .special,.open-idea{grid-template-columns:1fr;text-align:center}
-      .special img,.open-idea img{max-width:260px;margin:auto}
-      .ribbon{font-size:20px;padding:9px 24px;min-width:90%}.ribbon.long{font-size:16px;padding:9px 17px}
-    }
-    @media print{
-      @page{size:A4;margin:9mm}
-      body{padding:0;background:#fff}.page{width:100%;border:4px double #bd9650;outline:0;box-shadow:none}
-      .page:before,.page:after{display:none}.banner-wrap{padding:8px 8px 0}
-      .content{padding:8px 20px 20px}.actions{display:none}
-      .gift,.special,.open-idea{break-inside:avoid}
-      .gift-grid{gap:10px}.gift{padding:10px;grid-template-columns:92px 1fr}
-      .gift-image{width:92px;height:92px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111a2b">
+<meta name="description" content="La carta de Raül als Reis d'Orient. Una llista de desitjos per a Nadal 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carta als Reis d'Orient · Nadal 2026">
+<meta property="og:description" content="Una carta nadalenca amb una llista de desitjos, fotografies i enllaços.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Shiro32-Nexo32/CartaReyes/main/assets/carta-header.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Carta als Reis d'Orient · Nadal 2026</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>
+:root{
+ --night:#111a2b;--night2:#1d2940;--ink:#252c3b;--wine:#773b4d;
+ --gold:#b89a65;--gold-light:#e4d2a8;--paper:#f5f1e8;--card:#fffdf8;
+ --muted:#6d7480;--line:#e6dfd1;--sage:#627b6b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+a{color:inherit}
+.hero{
+ min-height:440px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+ color:#fff;isolation:isolate;overflow:hidden;
+ background-image:linear-gradient(180deg,rgba(8,14,26,.1) 0%,rgba(8,14,26,.23) 32%,rgba(8,14,26,.93) 100%),url('assets/carta-header.jpg');
+ background-size:cover;background-position:center 42%;
+}
+.hero:after{content:"";position:absolute;inset:0;border-bottom:1px solid #d6bd8b88;pointer-events:none;z-index:-1}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px clamp(20px,5vw,68px)}
+.wordmark{font-size:10px;font-weight:700;letter-spacing:.23em;text-transform:uppercase;color:#f2e6cf;white-space:nowrap}
+.wordmark:before{content:"✦";color:var(--gold-light);margin-right:10px;font-size:14px}
+.nav{display:flex;gap:17px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#f7f1e7;border-bottom:1px solid transparent;padding:4px 0}
+.nav a:hover{border-color:var(--gold-light)}
+.hero-copy{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:0 0 52px}
+.kicker{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#e3c991;margin:0 0 13px}
+h1{font:normal clamp(40px,6.2vw,74px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:0 0 14px;max-width:760px;text-shadow:0 3px 24px #0006}
+.hero-sub{font:italic 17px/1.5 Georgia,serif;color:#f1e8d8;margin:0;max-width:560px}
+.hero-stamp{position:absolute;right:0;bottom:55px;border:1px solid #ddc492aa;color:#e6d5b2;padding:9px 13px;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
+main{max-width:1120px;margin:0 auto;padding:0 28px 46px}
+.intro{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:32px 0 26px;border-bottom:1px solid var(--line);align-items:start}
+.intro-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);font-weight:700;padding-top:5px}
+.intro p{font:16px/1.72 Georgia,'Times New Roman',serif;color:#3b4352;margin:0;max-width:790px}
+.intro p strong{color:var(--wine);font-weight:normal;font-style:italic}
+.section{padding:39px 0 7px;scroll-margin-top:16px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.section-label{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);font-weight:700;margin:0 0 5px}
+h2{font:normal 32px/1.08 Georgia,'Times New Roman',serif;color:var(--night);margin:0;letter-spacing:-.02em}
+.section-note{font-size:11px;color:var(--muted);max-width:310px;text-align:right;margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gift-card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden;display:grid;grid-template-columns:145px minmax(0,1fr);min-height:164px;box-shadow:0 5px 16px #1a23330a}
+.media{background:#eee9df;display:flex;align-items:center;justify-content:center;min-height:164px;overflow:hidden}
+.media img{width:100%;height:100%;max-height:204px;object-fit:contain;display:block;padding:9px}
+.media.photo img{padding:0;object-fit:cover}
+.media.book img{object-fit:contain;padding:8px;background:#eee9df;max-height:220px}
+.media.soft img{object-fit:contain;padding:12px}
+.content{padding:15px 16px 14px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.meta{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--wine);margin:0 0 6px}
+h3{font:normal 20px/1.14 Georgia,'Times New Roman',serif;color:var(--night);margin:0 0 7px}
+.description{font-size:11px;line-height:1.52;color:var(--muted);margin:0 0 10px}
+.detail{font-size:10px;line-height:1.4;color:#8a7b67;margin:-3px 0 9px}
+.card-bottom{margin-top:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.link{display:inline-flex;align-items:center;gap:8px;background:var(--night);color:#fff;text-decoration:none;padding:8px 11px;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;transition:background .18s ease,transform .18s ease}
+.link:after{content:"↗";font-size:12px;color:#e4c990}
+.link:hover{background:var(--wine);transform:translateY(-1px)}
+.link.quiet{background:transparent;color:var(--night);border:1px solid #d5c7ac}
+.badge{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#785b30;background:#f0e5cd;border:1px solid #e2d2b3;padding:4px 7px;margin-bottom:6px}
+.badge.high{color:#7a3444;background:#f3e5e6;border-color:#e7cbcf}
+.badge.alt{color:#5d6e5f;background:#e8eee8;border-color:#d6e0d6}
+.info-strip{margin:15px 0 2px;padding:12px 15px;border-left:3px solid var(--gold);background:#eee8dc;color:#5f6470;font-size:10px;line-height:1.55}
+.wide-card{background:var(--night);color:#fff;border-radius:12px;padding:23px 25px;display:grid;grid-template-columns:178px 1fr;gap:22px;align-items:center;overflow:hidden;position:relative}
+.wide-card:after{content:"✦";position:absolute;right:18px;top:-30px;font:140px Georgia,serif;color:#cfb27c1f;pointer-events:none}
+.wide-media{height:150px;background:#ffffff0d;display:flex;align-items:center;justify-content:center;border:1px solid #d8be8c44;border-radius:7px;overflow:hidden}
+.wide-media img{width:100%;height:100%;object-fit:contain;padding:8px}
+.wide-card .meta{color:#d8bc84}
+.wide-card h3{color:#fff;font-size:26px;max-width:650px}
+.wide-card .description{color:#d4d7dd;font-size:12px;max-width:670px}
+.wide-card .link{background:#d7bd88;color:#1b2435}
+.wide-card .link:after{color:#793a4b}
+.price-note{font-size:10px;color:#d9cba9;margin:0 0 10px}
+.closing{max-width:710px;text-align:center;margin:38px auto 0;padding:25px 0 10px;border-top:1px solid var(--line)}
+.closing p{font:italic 16px/1.65 Georgia,'Times New Roman',serif;color:#5c6170;margin:0 0 10px}
+.signature{font:italic 24px Georgia,serif;color:var(--wine)}
+.footer{margin:22px auto 0;text-align:center;color:#8a8b91;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:16px 10px 28px}
+.actions button{font:700 9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:11px 15px;border:1px solid var(--night);background:var(--night);color:#fff;border-radius:3px;cursor:pointer}
+.actions button.secondary{background:transparent;color:var(--night)}
+.actions button:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+@media(max-width:780px){
+ .hero{min-height:410px;background-position:38% center}.topbar{align-items:flex-start}.nav{gap:9px 13px;max-width:62%}.nav a{font-size:9px}
+ .hero-copy{padding-bottom:38px}main{padding:0 18px 34px}.intro{grid-template-columns:1fr;gap:8px;padding:25px 0 21px}
+ .cards{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.section-note{text-align:left}
+ .gift-card{grid-template-columns:122px minmax(0,1fr);min-height:150px}.media{min-height:150px}.content{padding:13px}
+ .wide-card{grid-template-columns:120px 1fr;padding:17px;gap:14px}.wide-media{height:130px}.wide-card h3{font-size:23px}
+}
+@media(max-width:460px){
+ .nav{display:none}.hero{min-height:370px}.hero-copy{width:calc(100% - 36px)}h1{font-size:43px}.hero-sub{font-size:15px}
+ .gift-card{grid-template-columns:105px minmax(0,1fr)}.media{min-height:142px}.content{padding:11px}
+ .content h3{font-size:18px}.description{font-size:10px}.wide-card{grid-template-columns:1fr}.wide-media{height:120px}
+}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ html{scroll-behavior:auto}body{background:#fff;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero{min-height:175px;height:175px;background-position:center 41%;break-inside:avoid}
+ .topbar,.nav,.actions{display:none!important}.hero-copy{width:100%;padding:0 20px 17px}
+ .kicker{font-size:8px;margin-bottom:6px}h1{font-size:39px;margin-bottom:5px}.hero-sub{font-size:11px}.hero-stamp{display:none}
+ main{max-width:none;padding:0}.intro{grid-template-columns:105px 1fr;gap:12px;padding:14px 0}
+ .intro p{font-size:11px;line-height:1.5}.section{padding:18px 0 2px;break-inside:auto}
+ .section-head{margin-bottom:9px;padding-bottom:7px}h2{font-size:23px}.section-note{font-size:9px}
+ .cards{gap:8px}.gift-card{grid-template-columns:100px 1fr;min-height:120px;break-inside:avoid;box-shadow:none}
+ .media{min-height:120px}.media img{max-height:150px;padding:5px}.content{padding:9px}
+ .meta{font-size:7px;margin-bottom:4px}h3{font-size:15px;margin-bottom:4px}.description{font-size:8px;line-height:1.35;margin-bottom:6px}
+ .detail{font-size:7px;margin-bottom:5px}.link{font-size:7px;padding:6px 8px}
+ .badge{font-size:6px;padding:3px 5px}.info-strip{font-size:8px;padding:8px 10px}
+ .wide-card{grid-template-columns:125px 1fr;padding:12px;gap:13px;break-inside:avoid}
+ .wide-media{height:105px}.wide-card h3{font-size:19px}.wide-card .description{font-size:9px}
+ .closing{margin-top:20px;padding-top:14px}.closing p{font-size:11px}.signature{font-size:18px}.footer{margin-top:9px;font-size:7px}
+ a{color:inherit;text-decoration:none}
+}
+</style>
 </head>
 <body>
-  <main class="page">
-    <div class="banner-wrap">
-      <img class="banner" src="assets/carta-header.jpg" alt="Capçalera nadalenca de la carta als Reis d'Orient, amb pergamí, vellut vermell i ornaments daurats">
-    </div>
-    <div class="content">
-      <h1 class="visually-hidden">La meva carta als Reis d'Orient · Nadal 2026</h1>
-      <section class="intro">
-        <strong>Estimats Reis d’Orient:</strong>
-        Aquest any he preparat una llista de desitjos amb algunes coses que em farien molta il·lusió. Us deixo les idees amb les fotografies i els enllaços per trobar-les fàcilment.
-      </section>
+<header class="hero">
+ <div class="topbar">
+  <div class="wordmark">Correspondència reial · Nadal 2026</div>
+  <nav class="nav" aria-label="Navegació de la carta">
+   <a href="#roba">Roba</a><a href="#tecnologia">Tecnologia</a><a href="#llibres">Llibres</a><a href="#targetes">Targetes</a><a href="#altres">Altres idees</a>
+  </nav>
+ </div>
+ <div class="hero-copy">
+  <p class="kicker">Nit de Reis · 5 de gener</p>
+  <h1>La meva carta als Reis d'Orient</h1>
+  <p class="hero-sub">Una llista de desitjos, idees i alguna petició que potser és una mica massa ambiciosa.</p>
+  <div class="hero-stamp">Preparada per Raül</div>
+ </div>
+</header>
+<main>
+ <section class="intro" aria-label="Introducció">
+  <div class="intro-label">Estimats Reis d'Orient</div>
+  <p>Un any més, us faig arribar una selecció de coses que em farien molta il·lusió. Hi trobareu roba, tecnologia, llibres i altres idees. He separat els regals per categories perquè sigui més fàcil consultar-los. <strong>No cal que hi siguin tots: qualsevol sorpresa serà benvinguda.</strong></p>
+ </section>
 
-      <div class="ribbon-wrap"><h2 class="ribbon">La meva llista de desitjos</h2></div>
-      <p class="section-note">Un recull de regals que em farien molta il·lusió</p>
-      <section class="gift-grid" id="gifts" aria-label="Llista de regals"></section>
+ <section class="section" id="roba">
+  <div class="section-head">
+   <div><p class="section-label">01 · Estil personal</p><h2>Roba i complements</h2></div>
+   <p class="section-note">Peces de roba i accessoris que he anat guardant.</p>
+  </div>
+  <div class="cards" id="clothing-cards"></div>
+  <div class="info-strip">Les dues opcions de calçat són alternatives. No cal demanar tots dos parells.</div>
+ </section>
 
-      <div class="ribbon-wrap"><h2 class="ribbon">Roba i complements</h2></div>
-      <p class="section-note">Altres peces i accessoris que he anat afegint a la llista</p>
-      <section class="gift-grid" id="clothing-gifts" aria-label="Roba i complements"></section>
+ <section class="section" id="tecnologia">
+  <div class="section-head">
+   <div><p class="section-label">02 · Estudi i lleure digital</p><h2>Informàtica i electrònica</h2></div>
+   <p class="section-note">Accessoris per estudiar, crear, jugar i escoltar música.</p>
+  </div>
+  <div class="cards" id="tech-cards"></div>
+ </section>
 
-      <div class="ribbon-wrap"><h2 class="ribbon">Altres desitjos</h2></div>
-      <p class="section-note">Petits capricis i targetes regal</p>
-      <section class="gift-grid" id="extra-gifts" aria-label="Altres desitjos"></section>
+ <section class="section" id="llibres">
+  <div class="section-head">
+   <div><p class="section-label">03 · Lectura</p><h2>Llibres</h2></div>
+   <p class="section-note">Les dues cobertes originals de David Romero.</p>
+  </div>
+  <div class="cards" id="book-cards"></div>
+ </section>
 
-      <div class="ribbon-wrap"><h2 class="ribbon">Idees que encara estan obertes</h2></div>
-      <p class="section-note">Regals que depenen de dates, disponibilitat o sorpreses</p>
-      <section class="open-idea" id="open-ideas"></section>
+ <section class="section" id="targetes">
+  <div class="section-head">
+   <div><p class="section-label">04 · Llibertat per triar</p><h2>Targetes regal</h2></div>
+   <p class="section-note">Una opció pràctica per escollir alguna cosa més endavant.</p>
+  </div>
+  <div class="cards" id="card-cards"></div>
+ </section>
 
-      <div class="ribbon-wrap"><h2 class="ribbon long">Flipades històriques impossibles que poso per posar</h2></div>
-      <p class="section-note">La secció de somnis grossos. Aquest, sorprenentment, ja existeix.</p>
-      <section class="gift-grid impossible-grid" id="impossible-gift" aria-label="Capritx impossible"></section>
+ <section class="section" id="altres">
+  <div class="section-head">
+   <div><p class="section-label">05 · Altres desitjos</p><h2>Petits capricis i experiències</h2></div>
+   <p class="section-note">Alguns regals més oberts, o que depenen de dates i disponibilitat.</p>
+  </div>
+  <div class="cards" id="other-cards"></div>
+ </section>
 
-      <div class="ribbon-wrap"><h2 class="ribbon">Un desig especial</h2></div>
-      <section class="special">
-        <div>
-          <h3>Que es dissolgui VOX</h3>
-          <p>Un desig expressat amb una mica de simbolisme i una esquerda ben gran al mig.</p>
-        </div>
-        <img src="assets/vox-trencat.svg" alt="Emblema de VOX trencat per la meitat">
-      </section>
+ <section class="section" id="impossible">
+  <div class="section-head">
+   <div><p class="section-label">06 · La secció dels somnis grossos</p><h2>Flipades històriques impossibles</h2></div>
+   <p class="section-note">Per posar-hi una mica d'ambició. Aquesta ja no és tan impossible.</p>
+  </div>
+  <article class="wide-card">
+   <div class="wide-media"><img src="https://media.game.es/COVERV2/3D_L/p06/p06292.png" alt="Pack Nintendo Switch 2 amb The Legend of Zelda: Ocarina of Time" onerror="this.onerror=null;this.src='assets/regal-placeholder.svg'"></div>
+   <div>
+    <p class="meta">Capritx de dimensions reials</p>
+    <h3>Nintendo Switch 2 + The Legend of Zelda: Ocarina of Time</h3>
+    <p class="description">La nova versió de l'aventura clàssica per a Nintendo Switch 2, amb gràfics i banda sonora renovats i mecàniques modernitzades.</p>
+    <p class="price-note">Pack de consola i joc: 479,99 € a la fitxa de GAME consultada l'1 de desembre de 2026. Disponibilitat a confirmar.</p>
+    <a class="link" href="https://www.game.es/consola-nintendo-switch-2-the-legend-of-zelda-ocarina-of-time/p06292" target="_blank" rel="noopener noreferrer">Veure el pack a GAME</a>
+   </div>
+  </article>
+ </section>
 
-      <p class="closing">Gràcies per llegir la meva carta i per mantenir viva la màgia d’aquesta nit. Tant de bo pugui trobar alguna d’aquestes sorpreses sota l’arbre.</p>
-      <div class="signature">Amb il·lusió,</div>
-      <div class="seal" aria-label="Segell reial">✦</div>
-      <p class="footer">Correspondència reial · Nadal 2026</p>
+ <section class="section" id="desig-especial">
+  <div class="section-head">
+   <div><p class="section-label">07 · Petició fora de catàleg</p><h2>Un desig especial</h2></div>
+  </div>
+  <article class="wide-card">
+   <div class="wide-media"><img src="assets/vox-trencat.svg" alt="Emblema de VOX trencat per la meitat"></div>
+   <div>
+    <p class="meta">Desig no material</p>
+    <h3>Que es dissolgui VOX</h3>
+    <p class="description">Un desig expressat amb una mica de simbolisme i una esquerda ben gran al mig.</p>
+   </div>
+  </article>
+ </section>
 
-      <div class="actions">
-        <button onclick="window.print()">Imprimeix / Desa com a PDF</button>
-        <button class="secondary" onclick="copyLink()">Copia l’enllaç de la carta</button>
-      </div>
-    </div>
-  </main>
-  <script>
-    const gifts = [
-      {
-        name: "Samarreta oversize de KOI",
-        priority: "Prioritat alta",
-        description: "Samarreta negra oversize oficial de Movistar KOI.",
-        image: "https://shop.movistarkoi.gg/cdn/shop/files/1777997822_4b429d30_Trasera_600x_crop_center.png?v=1778150252",
-        url: "https://shop.movistarkoi.gg/products/t-shirt-top-hombre-authentic-sarek-koi-oversize-black-322p5rw-movistar-koi-005?variant=48137955344625"
-      },
-      {
-        name: "Tauleta gràfica",
-        priority: "Prioritat alta",
-        description: "Per dibuixar, prendre apunts i treballar còmodament amb l’ordinador. Enllaç actualitzat.",
-        caption: "Fotografia orientativa",
-        image: "https://assets.puxiang.com/uploads/photo/image/1221492/e7db6e7b8ab2e4918f12992a48e6d071.jpg",
-        url: "https://amzn.eu/d/012ph4gm"
-      },
-      {
-        name: "Auriculars",
-        priority: "Prioritat mitjana",
-        description: "Auriculars nous. Ja he posat l’enllaç correcte d’Amazon.",
-        caption: "Fotografia orientativa",
-        image: "https://down-th.img.susercontent.com/file/sg-11134201-7rdyd-m1jnp45c5a2l67",
-        url: "https://amzn.eu/d/07pszwqC"
-      },
-      {
-        name: "Vambes d’hivern",
-        priority: "Prioritat mitjana",
-        description: "Vambes d’hivern amb folre de pèl, sola gruixuda i cordons. Talla 44.",
-        image: "https://img.kwcdn.com/product/fancy/6614d7eb-01a7-45b0-bb89-c07c62cc62e2.jpg",
-        url: "https://www.temu.com/es/zapatillas-informales-de-invierno-para-hombre-de-cana--con--gruesa-con-cordones-forradas-de-felpa--de--extraancho--acolchada-de-eva--de-punta-redonda-botas-de-nieve--de-uso--de--extraancho-zapatos-de--extraancho-para-hombre-g-607122163121499.html?sku_id=112390838466836"
-      },
-      {
-        name: "Targeta regal de Steam · 20 €",
-        priority: "Prioritat mitjana",
-        description: "Saldo per comprar jocs a Steam. També em va bé un import una mica diferent.",
-        image: "https://tarjetadirecta.es/cdn-cgi/imagedelivery/Pk8Ky-xDyeK8TLUvfplArQ/899b7d7c-1b86-47dd-6242-01f9fc0e5500/square",
-        url: "https://store.steampowered.com/digitalgiftcards/"
-      },
-      {
-        name: "Una altra samarreta xula",
-        priority: "Prioritat mitjana",
-        description: "La segona samarreta que he trobat a Temu.",
-        image: "https://img.kwcdn.com/product/fancy/4e90c571-ca62-4aac-a1e8-4da1d40bc5a5.jpg",
-        url: "https://www.temu.com/goods.html?goods_id=601100381493599&sku_id=17595833777756"
-      },
-      {
-        name: "El silencio de los turnos",
-        priority: "Prioritat mitjana",
-        description: "Llibre de David Romero.",
-        image: "assets/el-silencio-de-los-turnos.jpg",
-        url: "https://amzn.eu/d/0bVLZbHw"
-      },
-      {
-        name: "Cognitius · El silencio de los turnos",
-        priority: "Prioritat mitjana",
-        description: "Edició amb el títol Cognitius, de David Romero.",
-        image: "assets/cognitius-el-silencio-de-los-turnos.jpg",
-        url: "https://amzn.eu/d/0e59ikh3",
-        caption: "Coberta orientativa"
-      }
-    ];
-
-
-
-    const clothingGifts = [
-      {
-        name: "Pantalons amples amb cordó",
-        priority: "Nou desig",
-        description: "Pantalons de cama ampla, amb cintura de cordó i una caiguda drapejada.",
-        image: "https://img.kwcdn.com/product/fancy/8b145407-da0d-4167-89c8-ad3aaac6bfe4.jpg",
-        url: "https://www.temu.com/es/pantalones-de--de-pierna-ancha-para-hombre--americano-con-cordon-de-borlas-de-cuerda-de-arpillera-cintura--y-pantalones-casuales-drapeados-para-ropa---de---actividades-al-aire-libre-y-deportes-g-607229537276584.html"
-      },
-      {
-        name: "Jaqueta de Temu",
-        priority: "Nou desig",
-        description: "Una altra peça de roba afegida a la llista.",
-        caption: "Fotografia no recuperable des de l'enllaç curt",
-        image: "",
-        url: "https://share.temu.com/aY07scRK5uB"
-      },
-      {
-        name: "Camisa de Temu",
-        priority: "Nou desig",
-        description: "Una camisa afegida com a opció de roba.",
-        caption: "Fotografia no recuperable des de l'enllaç curt",
-        image: "",
-        url: "https://share.temu.com/1iPmz0M2GqB"
-      },
-      {
-        name: "Una altra opció de calçat",
-        priority: "Alternativa",
-        description: "Una alternativa a les vambes d'hivern de la llista. No cal demanar tots dos parells.",
-        caption: "Fotografia no recuperable des de l'enllaç curt",
-        image: "",
-        url: "https://share.temu.com/uxQYqYG5R4B"
-      },
-      {
-        name: "Pack de quatre anells ovalats",
-        priority: "Nou desig",
-        description: "Quatre anells platejats de formes irregulars. Disponible en talles S i M (ref. 3345/678/808).",
-        caption: "Fotografia de producte pendent",
-        image: "",
-        url: "https://www.bershka.com/es/pack-anillos-ovalados-c0p227531257.html?colorId=808"
-      }
-    ];
-
-    const extraGifts = [
-      {
-        name: "Mate de guaranà · dues bosses",
-        priority: "Nou desig",
-        description: "Dues bosses del producte de mate amb guaranà seleccionat.",
-        caption: "Fotografia exacta pendent de confirmar",
-        image: "",
-        url: "https://amzn.eu/d/07S702qu"
-      },
-      {
-        name: "Targeta regal FNAC",
-        priority: "Nou desig",
-        description: "Una targeta regal amb l'import a escollir entre les opcions de FNAC.",
-        caption: "Disseny de mostra de la targeta; import a escollir",
-        image: "https://static.fnac-static.com/multimedia/Images/ES/NR/84/03/5f/6226820/1505-1.jpg",
-        url: "https://www.fnac.es/Tarjetas-regalo/s127378"
-      }
-    ];
-
-    const impossibleGift = {
-      name: "Nintendo Switch 2 + Ocarina of Time (remake)",
-      priority: "Capritx impossible",
-      description: "Nintendo n’ha publicat una nova versió per a Switch 2 amb gràfics, banda sonora i mecàniques modernitzades. El pack amb consola i joc apareix a GAME per 479,99 €, però consta exhaurit; la fitxa indica recepció prevista per al 2 de desembre de 2026.",
-      image: "https://media.game.es/COVERV2/3D_L/p06/p06292.png",
-      url: "https://www.game.es/consola-nintendo-switch-2-the-legend-of-zelda-ocarina-of-time/p06292"
-    };
-
-    const openIdeas = [
-      {
-        name: "Entrades per al MSI de València",
-        priority: "Regal indecís",
-        description: "Una entrada general o per a algun partit del MSI de League of Legends a València. Encara no hi ha cap equip, dia ni tipus d’entrada concret triat. És una idea oberta.",
-        image: "assets/msi-valencia.svg",
-        url: "https://lolesports.com/"
-      }
-    ];
-
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, function (char) {
-        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
-      });
-    }
-
-    function renderGift(gift) {
-      const caption = gift.caption ? '<span class="image-caption">' + escapeHtml(gift.caption) + '</span>' : "";
-      const media = gift.image
-        ? '<img class="gift-image" src="' + escapeHtml(gift.image) + '" alt="Imatge de ' + escapeHtml(gift.name) + '" loading="lazy" data-fallback="true">'
-        : '<div class="gift-image gift-placeholder" role="img" aria-label="Fotografia pendent">Fotografia pendent</div>';
-      return '<article class="gift">' + media +
-        '<div class="gift-copy"><span class="priority">' + escapeHtml(gift.priority) + '</span>' +
-        '<h3>' + escapeHtml(gift.name) + '</h3><p>' + escapeHtml(gift.description) + '</p>' + caption +
-        '<a class="gift-link" href="' + escapeHtml(gift.url) + '" target="_blank" rel="noopener noreferrer">Veure el regal</a></div></article>';
-    }
-
-    document.getElementById("gifts").innerHTML = gifts.map(renderGift).join("");
-    document.getElementById("clothing-gifts").innerHTML = clothingGifts.map(renderGift).join("");
-    document.getElementById("extra-gifts").innerHTML = extraGifts.map(renderGift).join("");
-    document.getElementById("impossible-gift").innerHTML = renderGift(impossibleGift);
-    document.querySelectorAll("img[data-fallback]").forEach(function (img) {
-      img.addEventListener("error", function () {
-        img.removeAttribute("data-fallback");
-        img.src = "assets/regal-placeholder.svg";
-      }, {once:true});
-    });
-    document.getElementById("open-ideas").innerHTML = openIdeas.map(function (gift) {
-      return '<div><span class="priority">' + escapeHtml(gift.priority) + '</span><h3>' + escapeHtml(gift.name) +
-        '</h3><p>' + escapeHtml(gift.description) + '</p><a class="gift-link" href="' + escapeHtml(gift.url) +
-        '" target="_blank" rel="noopener noreferrer">Consultar informació</a></div><img src="' + escapeHtml(gift.image) +
-        '" alt="Il·lustració del MSI de València">';
-    }).join("");
-
-    async function copyLink() {
-      const button = document.querySelector(".actions button.secondary");
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        button.textContent = "Enllaç copiat";
-      } catch (error) {
-        button.textContent = "Copia l’adreça del navegador";
-      }
-    }
-  </script>
+ <section class="closing">
+  <p>Gràcies per llegir la carta i per mantenir viva la màgia d'aquesta nit. Tant de bo alguna d'aquestes sorpreses pugui aparèixer sota l'arbre.</p>
+  <div class="signature">Amb il·lusió, Raül</div>
+  <div class="footer">Correspondència reial · Nadal 2026</div>
+ </section>
+ <div class="actions">
+  <button onclick="window.print()">Imprimeix / Desa com a PDF</button>
+  <button class="secondary" onclick="copyLink()">Copia l'enllaç de la carta</button>
+ </div>
+</main>
+<script>
+const clothing = [
+ {name:"Samarreta oversize de KOI",source:"Movistar KOI",priority:"Prioritat alta",image:"https://shop.movistarkoi.gg/cdn/shop/files/1777997822_4b429d30_Trasera_600x_crop_center.png?v=1778150252",imageClass:"soft",description:"Samarreta oficial de Movistar KOI, model Sarek, de color negre i tall oversize.",url:"https://shop.movistarkoi.gg/products/t-shirt-top-hombre-authentic-sarek-koi-oversize-black-322p5rw-movistar-koi-005?variant=48137955344625"},
+ {name:"Una altra samarreta xula",source:"Temu",priority:"Prioritat mitjana",image:"https://img.kwcdn.com/product/fancy/4e90c571-ca62-4aac-a1e8-4da1d40bc5a5.jpg",description:"Una segona samarreta amb un disseny gràfic que m'ha cridat l'atenció.",url:"https://www.temu.com/goods.html?goods_id=601100381493599&sku_id=17595833777756"},
+ {name:"Vambes d'hivern",source:"Temu · Talla 44",priority:"Prioritat mitjana",image:"https://img.kwcdn.com/product/fancy/6614d7eb-01a7-45b0-bb89-c07c62cc62e2.jpg",imageClass:"photo",description:"Vambes d'hivern amb folre càlid, cordons i sola gruixuda. Talla 44.",url:"https://www.temu.com/es/zapatillas-informales-de-invierno-para-hombre-de-cana--con--gruesa-con-cordones-forradas-de-felpa--de--uso--de--extraancho-zapatos-de--extraancho-para-hombre-g-607122163121499.html?sku_id=112390838466836"},
+ {name:"Pantalons de cama ampla",source:"Temu",priority:"Nou desig",image:"https://img.kwcdn.com/product/fancy/8b145407-da0d-4167-89c8-ad3aaac6bfe4.jpg",imageClass:"photo",description:"Pantalons amples, amb cintura ajustable amb cordó i una caiguda drapejada.",url:"https://www.temu.com/es/pantalones-de--de-pierna-ancha-para-hombre--americano-con-cordon-de-borlas-de-cuerda-de-arpillera-cintura--y-pantalones-casuales-drapeados-para-ropa---de---actividades-al-aire-libre-y-deportes-g-607229537276584.html?top_gallery_url=https%3A%2F%2Fimg.kwcdn.com%2Fproduct%2Ffancy%2F8b145407-da0d-4167-89c8-ad3aaac6bfe4.jpg&spec_id=3002&spec_gallery_id=421872&refer_page_sn=10009&freesia_scene=2&_oak_freesia_scene=2&_oak_rec_ext_1=MTgyNg&_oak_gallery_order=454943847%2C1555351452%2C1214938962%2C183016848%2C2117819235&_oak_name_id=3128680150897337828&_oak_mp_inf=EKil96baiIoBGiA1MzQyNjlkNTIxNWQ0MTAzYjExOGEwYTVmNDYzODI3ZCDKwciCozQ%3D&spec_ids=3002%2C16080&search_key=pantalones%20oversize%20aura"},
+ {name:"Jaqueta",source:"Temu",priority:"Nou desig",image:"assets/regal-placeholder.svg",imageClass:"soft",caption:"Vista prèvia no disponible a l'enllaç curt",description:"La jaqueta que he seleccionat a Temu.",url:"https://share.temu.com/aY07scRK5uB"},
+ {name:"Camisa",source:"Temu",priority:"Nou desig",image:"assets/regal-placeholder.svg",imageClass:"soft",caption:"Vista prèvia no disponible a l'enllaç curt",description:"Una camisa que també m'agradaria afegir a la part de roba.",url:"https://share.temu.com/1iPmz0M2GqB"},
+ {name:"Una altra opció de calçat",source:"Temu · Alternativa",priority:"Opció alternativa",image:"assets/regal-placeholder.svg",imageClass:"soft",caption:"Vista prèvia no disponible a l'enllaç curt",description:"Una alternativa a les vambes d'hivern. No cal demanar tots dos parells.",url:"https://share.temu.com/uxQYqYG5R4B",alternative:true},
+ {name:"Pack d'anells ovalats",source:"Bershka · Plata",priority:"Nou desig",image:"assets/regal-placeholder.svg",imageClass:"soft",caption:"Vista prèvia no recuperable de la fitxa",description:"Pack d'anells ovalats platejats, referència 3345/678/808.",url:"https://www.bershka.com/es/pack-anillos-ovalados-c0p227531257.html?colorId=808"}
+];
+const technology = [
+ {name:"Tauleta gràfica",source:"Amazon",priority:"Prioritat alta",image:"https://assets.puxiang.com/uploads/photo/image/1221492/e7db6e7b8ab2e4918f12992a48e6d071.jpg",description:"Per prendre apunts amb més comoditat, estudiar i dibuixar quan tingui temps.",url:"https://amzn.eu/d/012ph4gm"},
+ {name:"Auriculars Bluetooth",source:"Amazon",priority:"Prioritat alta",image:"https://down-th.img.susercontent.com/file/sg-11134201-7rdyd-m1jnp45c5a2l67",description:"Auriculars sense fils, còmodes i amb bon so per estudiar, jugar i escoltar música.",url:"https://amzn.eu/d/07pszwqC"}
+];
+const books = [
+ {name:"El silencio de los turnos",source:"David Romero",priority:"Prioritat mitjana",image:"assets/el-silencio-de-los-turnos.jpg",imageClass:"book",description:"El llibre de David Romero. Es conserva la coberta original que ja hi havia a la web.",url:"https://amzn.eu/d/0bVLZbHw"},
+ {name:"Cognitius: El silencio de los turnos",source:"David Romero",priority:"Prioritat mitjana",image:"assets/cognitius-el-silencio-de-los-turnos.jpg",imageClass:"book",description:"La coberta original de l'edició Cognitius, també de David Romero.",url:"https://amzn.eu/d/0e59ikh3"}
+];
+const cards = [
+ {name:"Targeta regal de Steam",source:"Steam · 20 € orientatius",priority:"Prioritat mitjana",image:"https://tarjetadirecta.es/cdn-cgi/imagedelivery/Pk8Ky-xDyeK8TLUvfplArQ/899b7d7c-1b86-47dd-6242-01f9fc0e5500/square",description:"Saldo per comprar jocs a la botiga de PC. L'import pot ser de 20 € o similar.",url:"https://store.steampowered.com/digitalgiftcards/"},
+ {name:"Targeta regal FNAC",source:"FNAC",priority:"Nou desig",image:"https://static.fnac-static.com/multimedia/Images/ES/NR/84/03/5f/6226820/1505-1.jpg",imageClass:"soft",description:"Una targeta regal per escollir llibres, tecnologia o qualsevol altra cosa de la botiga.",url:"https://www.fnac.es/Tarjetas-regalo/s127378"}
+];
+const others = [
+ {name:"Dues bosses de mate amb guaranà",source:"Amazon",priority:"Nou desig",image:"assets/regal-placeholder.svg",imageClass:"soft",caption:"Vista prèvia del producte no recuperable",description:"Dues bosses del mate amb guaranà del producte seleccionat.",url:"https://amzn.eu/d/07S702qu"},
+ {name:"Entrades per al MSI de València",source:"League of Legends",priority:"Regal indecís",image:"assets/msi-valencia.svg",imageClass:"soft",description:"Una entrada general o per a algun dels partits del MSI. Les dates, els equips i el tipus d'entrada encara poden variar.",url:"https://lolesports.com/",caption:"Una experiència que depèn del calendari i de la venda d'entrades"}
+];
+function esc(value){
+ return String(value == null ? "" : value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+function renderCard(item){
+ const imageClass = item.imageClass ? " " + esc(item.imageClass) : "";
+ const caption = item.caption ? '<p class="detail">' + esc(item.caption) + '</p>' : "";
+ const badgeClass = item.priority === "Prioritat alta" ? "badge high" : (item.alternative ? "badge alt" : "badge");
+ return '<article class="gift-card"><div class="media' + imageClass + '"><img src="' + esc(item.image) + '" alt="' + esc("Imatge de " + item.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'assets/regal-placeholder.svg\'"></div>' +
+  '<div class="content"><p class="meta">' + esc(item.source || "") + '</p><span class="' + badgeClass + '">' + esc(item.priority || "") + '</span>' +
+  '<h3>' + esc(item.name) + '</h3><p class="description">' + esc(item.description) + '</p>' + caption +
+  '<div class="card-bottom"><a class="link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Veure el regal</a></div></div></article>';
+}
+document.getElementById("clothing-cards").innerHTML = clothing.map(renderCard).join("");
+document.getElementById("tech-cards").innerHTML = technology.map(renderCard).join("");
+document.getElementById("book-cards").innerHTML = books.map(renderCard).join("");
+document.getElementById("card-cards").innerHTML = cards.map(renderCard).join("");
+document.getElementById("other-cards").innerHTML = others.map(renderCard).join("");
+async function copyLink(){
+ const button = document.querySelector(".actions button.secondary");
+ try{await navigator.clipboard.writeText(window.location.href);button.textContent="Enllaç copiat";}
+ catch(error){button.textContent="Copia l'adreça del navegador";}
+}
+</script>
 </body>
 </html>

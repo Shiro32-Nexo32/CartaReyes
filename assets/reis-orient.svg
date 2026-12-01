@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="Els tres Reis d’Orient sota l’estrella">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4a171e"/><stop offset="1" stop-color="#7b2c2b"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f8dfa0"/><stop offset="1" stop-color="#b17b2e"/></linearGradient>
+ <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".6" fill="#f3dca7" opacity=".18"/></pattern>
+</defs>
+<rect width="1200" height="340" rx="18" fill="url(#sky)"/>
+<rect width="1200" height="340" rx="18" fill="url(#grain)"/>
+<path d="M0 275 Q150 220 310 272 T630 260 T930 267 T1200 244 V340 H0Z" fill="#32151a"/>
+<path d="M0 292 Q190 260 360 292 T700 278 T1000 288 T1200 270" fill="none" stroke="#d3a85c" stroke-width="2" opacity=".55"/>
+<g fill="url(#gold)" stroke="#6b3a20" stroke-width="2">
+ <path d="M600 38l13 36 38 3-29 24 9 37-31-21-31 21 9-37-29-24 38-3z"/>
+ <circle cx="600" cy="104" r="7" fill="#fff1c3"/>
+</g>
+<g fill="#f5d994" opacity=".9"><circle cx="110" cy="62" r="2"/><circle cx="210" cy="110" r="2"/><circle cx="350" cy="52" r="2"/><circle cx="850" cy="70" r="2"/><circle cx="1000" cy="115" r="2"/><circle cx="1100" cy="55" r="2"/></g>
+<g fill="#241318" stroke="#d0a252" stroke-width="3" stroke-linejoin="round">
+ <g transform="translate(145 0)">
+  <path d="M55 250q-20-45 12-73 26-21 59 0 26 19 18 73l25 28H35z"/>
+  <path d="M69 176l-12-47 39-39 44 38-12 48z" fill="#6c2529"/>
+  <path d="M58 132l37-72 47 72z" fill="url(#gold)"/><circle cx="96" cy="111" r="5" fill="#fff1c3"/>
+  <path d="M40 266q-25-30-10-52 15-17 38 3l28 39zM165 266q29-30 47-8 12 19-9 42h-44z"/>
+  <path d="M92 276l-7 45m54-45 8 45" fill="none"/>
+ </g>
+ <g transform="translate(475 -10)">
+  <path d="M55 260q-20-45 12-73 26-21 59 0 26 19 18 73l25 28H35z"/>
+  <path d="M69 186l-12-47 39-39 44 38-12 48z" fill="#24513c"/>
+  <path d="M58 142l37-72 47 72z" fill="url(#gold)"/><circle cx="96" cy="121" r="5" fill="#fff1c3"/>
+  <path d="M40 276q-25-30-10-52 15-17 38 3l28 39zM165 276q29-30 47-8 12 19-9 42h-44z"/>
+  <path d="M92 286l-7 45m54-45 8 45" fill="none"/>
+ </g>
+ <g transform="translate(805 0)">
+  <path d="M55 250q-20-45 12-73 26-21 59 0 26 19 18 73l25 28H35z"/>
+  <path d="M69 176l-12-47 39-39 44 38-12 48z" fill="#6c2529"/>
+  <path d="M58 132l37-72 47 72z" fill="url(#gold)"/><circle cx="96" cy="111" r="5" fill="#fff1c3"/>
+  <path d="M40 266q-25-30-10-52 15-17 38 3l28 39zM165 266q29-30 47-8 12 19-9 42h-44z"/>
+  <path d="M92 276l-7 45m54-45 8 45" fill="none"/>
+ </g>
+</g>
+<g fill="none" stroke="#d4aa60" stroke-width="2" opacity=".85"><path d="M35 28h120M35 28v65M1165 28h-120M1165 28v65M35 312h120M35 312v-65M1165 312h-120M1165 312v-65"/></g>
+<text x="600" y="316" text-anchor="middle" fill="#f3d99e" font-family="Georgia,serif" font-size="17" letter-spacing="5">ELS TRES REIS D’ORIENT</text>
+</svg>

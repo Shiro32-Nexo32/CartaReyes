@@ -70,6 +70,7 @@
       color:#ffedc0;font-size:27px;font-weight:normal;letter-spacing:.02em;
       text-shadow:0 1px 1px #340d12;
     }
+    .ribbon.long{font-size:21px;min-width:min(760px,94%);line-height:1.15}
     .ribbon:before,.ribbon:after{
       content:"";position:absolute;top:8px;width:28px;height:40px;z-index:-1;
       background:#471019;border:1px solid #bd9650;
@@ -91,7 +92,9 @@
       display:block;width:126px;height:126px;object-fit:contain;padding:5px;
       background:linear-gradient(135deg,#fffef9,#ead9b6);border:1px solid #d1b476;
     }
+    .gift-placeholder{display:grid;place-items:center;padding:10px;text-align:center;color:#8a7049;background:repeating-linear-gradient(135deg,#fff7e6 0,#fff7e6 9px,#f0dfb8 9px,#f0dfb8 18px);font:10px/1.5 Arial,sans-serif}
     .gift-copy{min-width:0}
+    .impossible-grid{grid-template-columns:minmax(0,760px);justify-content:center}
     .priority{
       display:inline-block;padding:4px 8px;margin-bottom:5px;
       background:#76232d;color:#ffedc8;border:1px solid #c9a35a;
@@ -153,7 +156,7 @@
       .gift-image{width:92px;height:92px}.gift h3{font-size:18px}.gift p{font-size:12px}
       .special,.open-idea{grid-template-columns:1fr;text-align:center}
       .special img,.open-idea img{max-width:260px;margin:auto}
-      .ribbon{font-size:20px;padding:9px 24px;min-width:90%}
+      .ribbon{font-size:20px;padding:9px 24px;min-width:90%}.ribbon.long{font-size:16px;padding:9px 17px}
     }
     @media print{
       @page{size:A4;margin:9mm}
@@ -182,9 +185,21 @@
       <p class="section-note">Un recull de regals que em farien molta il·lusió</p>
       <section class="gift-grid" id="gifts" aria-label="Llista de regals"></section>
 
+      <div class="ribbon-wrap"><h2 class="ribbon">Roba i complements</h2></div>
+      <p class="section-note">Altres peces i accessoris que he anat afegint a la llista</p>
+      <section class="gift-grid" id="clothing-gifts" aria-label="Roba i complements"></section>
+
+      <div class="ribbon-wrap"><h2 class="ribbon">Altres desitjos</h2></div>
+      <p class="section-note">Petits capricis i targetes regal</p>
+      <section class="gift-grid" id="extra-gifts" aria-label="Altres desitjos"></section>
+
       <div class="ribbon-wrap"><h2 class="ribbon">Idees que encara estan obertes</h2></div>
       <p class="section-note">Regals que depenen de dates, disponibilitat o sorpreses</p>
       <section class="open-idea" id="open-ideas"></section>
+
+      <div class="ribbon-wrap"><h2 class="ribbon long">Flipades històriques impossibles que poso per posar</h2></div>
+      <p class="section-note">La secció de somnis grossos. Aquest, sorprenentment, ja existeix.</p>
+      <section class="gift-grid impossible-grid" id="impossible-gift" aria-label="Capritx impossible"></section>
 
       <div class="ribbon-wrap"><h2 class="ribbon">Un desig especial</h2></div>
       <section class="special">
@@ -256,18 +271,89 @@
         name: "El silencio de los turnos",
         priority: "Prioritat mitjana",
         description: "Llibre de David Romero.",
-        image: "https://letraminuscula.b-cdn.net/wp-content/uploads/51b-QPUrwKL._SL1500_-663x1024.jpg",
+        image: "assets/el-silencio-de-los-turnos.jpg",
         url: "https://amzn.eu/d/0bVLZbHw"
       },
       {
         name: "Cognitius · El silencio de los turnos",
         priority: "Prioritat mitjana",
-        description: "Llibre de David Romero. La imatge és orientativa, no una fotografia confirmada de la coberta.",
-        image: "assets/cognitius-cover.svg",
+        description: "Edició amb el títol Cognitius, de David Romero.",
+        image: "assets/cognitius-el-silencio-de-los-turnos.jpg",
         url: "https://amzn.eu/d/0e59ikh3",
         caption: "Coberta orientativa"
       }
     ];
+
+
+
+    const clothingGifts = [
+      {
+        name: "Pantalons amples amb cordó",
+        priority: "Nou desig",
+        description: "Pantalons de cama ampla, amb cintura de cordó i una caiguda drapejada.",
+        image: "https://img.kwcdn.com/product/fancy/8b145407-da0d-4167-89c8-ad3aaac6bfe4.jpg",
+        url: "https://www.temu.com/es/pantalones-de--de-pierna-ancha-para-hombre--americano-con-cordon-de-borlas-de-cuerda-de-arpillera-cintura--y-pantalones-casuales-drapeados-para-ropa---de---actividades-al-aire-libre-y-deportes-g-607229537276584.html"
+      },
+      {
+        name: "Jaqueta de Temu",
+        priority: "Nou desig",
+        description: "Una altra peça de roba afegida a la llista.",
+        caption: "Fotografia no recuperable des de l'enllaç curt",
+        image: "",
+        url: "https://share.temu.com/aY07scRK5uB"
+      },
+      {
+        name: "Camisa de Temu",
+        priority: "Nou desig",
+        description: "Una camisa afegida com a opció de roba.",
+        caption: "Fotografia no recuperable des de l'enllaç curt",
+        image: "",
+        url: "https://share.temu.com/1iPmz0M2GqB"
+      },
+      {
+        name: "Una altra opció de calçat",
+        priority: "Alternativa",
+        description: "Una alternativa a les vambes d'hivern de la llista. No cal demanar tots dos parells.",
+        caption: "Fotografia no recuperable des de l'enllaç curt",
+        image: "",
+        url: "https://share.temu.com/uxQYqYG5R4B"
+      },
+      {
+        name: "Pack de quatre anells ovalats",
+        priority: "Nou desig",
+        description: "Quatre anells platejats de formes irregulars. Disponible en talles S i M.",
+        caption: "Fotografia de producte pendent",
+        image: "",
+        url: "https://www.bershka.com/es/pack-anillos-ovalados-c0p227531257.html?colorId=808"
+      }
+    ];
+
+    const extraGifts = [
+      {
+        name: "Mate de guaranà · dues bosses",
+        priority: "Nou desig",
+        description: "Dues bosses del producte de mate amb guaranà seleccionat.",
+        caption: "Fotografia exacta pendent de confirmar",
+        image: "",
+        url: "https://amzn.eu/d/07S702qu"
+      },
+      {
+        name: "Targeta regal FNAC",
+        priority: "Nou desig",
+        description: "Una targeta regal amb l'import a escollir entre les opcions de FNAC.",
+        caption: "Disseny de mostra de la targeta; import a escollir",
+        image: "https://static.fnac-static.com/multimedia/Images/ES/NR/84/03/5f/6226820/1505-1.jpg",
+        url: "https://www.fnac.es/Tarjetas-regalo/s127378"
+      }
+    ];
+
+    const impossibleGift = {
+      name: "Nintendo Switch 2 + The Legend of Zelda: Ocarina of Time",
+      priority: "Capritx impossible",
+      description: "El pack amb consola i joc apareix a GAME per 479,99 €, però ara mateix consta exhaurit. La fitxa indica recepció prevista per al 2 de desembre de 2026.",
+      image: "https://media.game.es/COVERV2/3D_L/p06/p06292.png",
+      url: "https://www.game.es/consola-nintendo-switch-2-the-legend-of-zelda-ocarina-of-time/p06292"
+    };
 
     const openIdeas = [
       {
@@ -287,14 +373,19 @@
 
     function renderGift(gift) {
       const caption = gift.caption ? '<span class="image-caption">' + escapeHtml(gift.caption) + '</span>' : "";
-      return '<article class="gift">' +
-        '<img class="gift-image" src="' + escapeHtml(gift.image) + '" alt="Imatge de ' + escapeHtml(gift.name) + '" loading="lazy" data-fallback="true">' +
+      const media = gift.image
+        ? '<img class="gift-image" src="' + escapeHtml(gift.image) + '" alt="Imatge de ' + escapeHtml(gift.name) + '" loading="lazy" data-fallback="true">'
+        : '<div class="gift-image gift-placeholder" role="img" aria-label="Fotografia pendent">Fotografia pendent</div>';
+      return '<article class="gift">' + media +
         '<div class="gift-copy"><span class="priority">' + escapeHtml(gift.priority) + '</span>' +
         '<h3>' + escapeHtml(gift.name) + '</h3><p>' + escapeHtml(gift.description) + '</p>' + caption +
         '<a class="gift-link" href="' + escapeHtml(gift.url) + '" target="_blank" rel="noopener noreferrer">Veure el regal</a></div></article>';
     }
 
     document.getElementById("gifts").innerHTML = gifts.map(renderGift).join("");
+    document.getElementById("clothing-gifts").innerHTML = clothingGifts.map(renderGift).join("");
+    document.getElementById("extra-gifts").innerHTML = extraGifts.map(renderGift).join("");
+    document.getElementById("impossible-gift").innerHTML = renderGift(impossibleGift);
     document.querySelectorAll("img[data-fallback]").forEach(function (img) {
       img.addEventListener("error", function () {
         img.removeAttribute("data-fallback");

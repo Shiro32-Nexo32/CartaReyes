@@ -1,282 +1,826 @@
 <!doctype html>
 <html lang="ca">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111a2b">
-<meta name="description" content="La carta de Raül als Reis d'Orient. Una llista de desitjos per a Nadal 2026.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Carta als Reis d'Orient · Nadal 2026">
-<meta property="og:description" content="Una carta nadalenca amb una llista de desitjos, fotografies i enllaços.">
-<meta property="og:image" content="https://raw.githubusercontent.com/Shiro32-Nexo32/CartaReyes/main/assets/reis-mags-header.avif">
-<meta name="twitter:card" content="summary_large_image">
-<title>Carta als Reis d'Orient · Nadal 2026</title>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a2b">
+  <meta name="description" content="Una carta personal als Reis d'Orient que es desa al teu dispositiu.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>La carta familiar als Reis d'Orient</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <style>
 :root{
- --night:#111a2b;--night2:#1d2940;--ink:#252c3b;--wine:#773b4d;
+ --night:#111a2b;--night-soft:#26354d;--ink:#293142;--wine:#773b4d;
  --gold:#b89a65;--gold-light:#e4d2a8;--paper:#f5f1e8;--card:#fffdf8;
- --muted:#6d7480;--line:#e6dfd1;--sage:#627b6b;
+ --muted:#6d7480;--line:#e6dfd1;--sage:#627b6b;--danger:#a34e4e;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:22px}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
-a{color:inherit}
-.hero{
- min-height:440px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;
- color:#fff;isolation:isolate;overflow:hidden;
- background-image:linear-gradient(180deg,rgba(8,14,26,.1) 0%,rgba(8,14,26,.23) 32%,rgba(8,14,26,.93) 100%),url('assets/reis-mags-header.avif');
- background-size:cover;background-position:center 42%;
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}
+.hero{min-height:390px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;isolation:isolate;overflow:hidden;background:url('assets/reis-mags-header.avif') center 40%/cover no-repeat}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,14,26,.1) 0%,rgba(8,14,26,.15) 32%,rgba(8,14,26,.92) 100%)}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px clamp(18px,5vw,62px)}
+.wordmark{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f2e6cf}.wordmark:before{content:'✦';color:var(--gold-light);margin-right:9px;font-size:14px}
+.family-pill{font-size:10px;color:#f3e7d0;border:1px solid #e4d2a866;background:#101a2b77;padding:8px 13px;border-radius:30px}
+.live-dot{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#a6c29d;box-shadow:0 0 0 3px #a6c29d22;vertical-align:1px}
+.hero-copy{width:min(1080px,calc(100% - 44px));margin:0 auto;padding:0 0 43px}
+.kicker,.eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#bd985f;margin:0 0 10px}
+h1{font:normal clamp(38px,6.2vw,68px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:0 0 12px;max-width:780px;text-shadow:0 3px 24px #0006}
+.hero-sub{font:italic 17px/1.5 Georgia,'Times New Roman',serif;color:#f1e8d8;margin:0;max-width:620px}
+main{max-width:1080px;margin:0 auto;padding:0 26px 48px}
+.home-view,.letter-view{padding:36px 0 5px}
+.welcome-copy{text-align:center;margin:0 auto 25px;max-width:620px}
+.welcome-copy .eyebrow{color:var(--wine)}
+h2{font:normal clamp(28px,4vw,36px)/1.1 Georgia,'Times New Roman',serif;color:var(--night);margin:0 0 8px;letter-spacing:-.02em}
+.welcome-copy>p:last-child{font-size:15px;color:var(--muted);margin:0}
+.name-form{max-width:660px;margin:0 auto 38px;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 9px 28px #1a23330b}
+.name-form label,.field label{display:block;color:var(--wine);font-size:13px;font-weight:700;margin:0 0 8px}
+.name-form-row{display:flex;gap:10px}
+.name-form input,.field input:not([type=file]){width:100%;min-width:0;min-height:52px;padding:12px 16px;border:1px solid #d8d1c5;border-radius:13px;background:#fff;color:var(--ink);font-size:16px;outline:none}
+.name-form input:focus,.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b89a6525}
+.name-form input::placeholder,.field input::placeholder{color:#aaa7a0}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:1px solid transparent;border-radius:14px;font-size:14px;font-weight:700;transition:background .16s ease,transform .16s ease,box-shadow .16s ease}
+.btn.primary{background:var(--night);color:#fff;border-color:var(--night);box-shadow:0 3px 0 #070e19}
+.btn.primary:hover{background:var(--wine);border-color:var(--wine)}
+.btn.subtle{background:#eee8dc;color:var(--night);border-color:#e1d7c6}
+.btn.subtle:hover{background:#e5dac8}
+.btn:active{transform:translateY(1px)}
+.family-list-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.family-list-head h3{margin:0;color:var(--night);font:normal 23px Georgia,'Times New Roman',serif}
+.count-label{font-size:12px;color:var(--muted)}
+.profiles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.profile-tile{width:100%;min-height:82px;display:flex;align-items:center;gap:13px;padding:15px 17px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:left;color:var(--ink);box-shadow:0 5px 16px #1a23330a;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.profile-tile:hover{transform:translateY(-2px);border-color:#c8b487;box-shadow:0 9px 22px #1a233315}
+.profile-initial{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:50%;background:linear-gradient(145deg,#283852,#121c30);border:1px solid #c8ad78;color:#ecd9ac;font:normal 22px Georgia,serif}
+.profile-info{min-width:0;flex:1}.profile-info strong{display:block;color:var(--night);font:normal 20px/1.15 Georgia,serif;overflow-wrap:anywhere}.profile-info span{display:block;margin-top:5px;color:var(--muted);font-size:12px}
+.profile-arrow{font:normal 25px Georgia,serif;color:var(--gold);padding-left:4px}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 20px;margin-top:8px;border:1px dashed #d1c4ad;border-radius:20px;background:#fffdf86e}
+.empty-state .empty-star{font:36px Georgia,serif;color:var(--gold);margin-bottom:5px}.empty-state p{font-size:14px;color:var(--muted);margin:0 0 14px}.empty-state h3{font:normal 23px Georgia,serif;color:var(--night);margin:0 0 6px}
+.status-message{min-height:20px;margin:13px 0 0;text-align:center;font-size:12px;color:var(--muted)}.status-message.error{color:#8e3d3d}.status-message.success{color:#456b4a}
+.letter-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.back-button{min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--wine);font-weight:700;font-size:14px;padding:8px 11px}.back-button:hover{background:#eee6d9}.back-button span{font-size:24px;vertical-align:-2px;margin-right:4px}
+.shared-note{font-size:12px;color:var(--muted);white-space:nowrap}
+.letter-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 21px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.letter-heading .eyebrow{color:var(--wine);margin-bottom:6px}.letter-count{font-size:13px;color:var(--muted);margin:4px 0 0}.add-button{flex:0 0 auto}
+.gift-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.gift-card{min-width:0;position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);min-height:150px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:0 5px 16px #1a23330a}
+.gift-media{min-height:150px;background:#eee9df;display:flex;align-items:center;justify-content:center;overflow:hidden}.gift-media img{width:100%;height:100%;max-height:195px;object-fit:contain;display:block;padding:9px}.gift-media.photo img{padding:0;object-fit:cover}
+.media-placeholder{width:100%;height:100%;min-height:150px;display:flex;align-items:center;justify-content:center;color:#ab9369;background:linear-gradient(145deg,#f8f3e9,#efe7d9);font:31px Georgia,serif}
+.gift-copy{padding:16px 54px 15px 16px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.gift-copy h3{font:normal 20px/1.2 Georgia,'Times New Roman',serif;color:var(--night);margin:2px 0 13px;overflow-wrap:anywhere}
+.gift-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 12px;border-radius:12px;background:var(--night);color:#fff;text-decoration:none;font-size:12px;font-weight:700}
+.gift-link:after{content:'↗';font-size:14px;color:#e4c990}.gift-link:hover{background:var(--wine)}
+.gift-icon-button{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #e1d7c8;border-radius:50%;background:#fffdf8;color:var(--wine);font-size:20px;line-height:1;box-shadow:0 2px 8px #111a2b10}
+.gift-icon-button:hover{background:#f5e8e8;border-color:#d8b8b8}
+.gift-edit{top:57px;color:var(--night);font-size:17px}
+.letter-empty{padding:44px 20px}.letter-empty .btn{margin-top:5px}
+.letter-bottom-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.closing{max-width:710px;text-align:center;margin:38px auto 0;padding:24px 0 10px;border-top:1px solid var(--line)}
+.closing p{font:italic 16px/1.65 Georgia,'Times New Roman',serif;color:#5c6170;margin:0 0 10px}.signature{display:block;font:italic 24px Georgia,serif;color:var(--wine)}.footer-mark{display:block;margin:20px auto 0;color:#8a8b91;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.dialog{width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid #c9b894;border-radius:22px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 24px 90px #080d1780}
+.dialog::backdrop{background:#111a2bcc;backdrop-filter:blur(3px)}
+.dialog-card{padding:0}.dialog-heading{background:var(--night);color:#fff;padding:19px 22px 18px;border-radius:20px 20px 0 0}.dialog-heading .eyebrow{margin-bottom:4px;color:#e4c990}.dialog-heading h2{color:#fff;font-size:27px;margin:0}
+.dialog-fields{padding:21px 22px 6px;display:grid;gap:17px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:14px;letter-spacing:0;color:var(--wine);margin:0}.field label span{font-weight:400;color:var(--muted)}
+.field-help{font-size:12px;color:var(--muted)}.file-input{max-width:100%;min-height:44px;padding:7px;border:1px solid #d8d1c5;border-radius:12px;background:#fff;font-size:13px}
+.image-preview-wrap{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.image-preview{display:block;max-width:100%;max-height:200px;object-fit:contain;border:1px solid var(--line);border-radius:13px;background:#f3eee4;padding:5px}.remove-image{min-height:40px;border:0;border-radius:12px;padding:8px 12px;background:#eee8dc;color:var(--night);font-size:13px}
+.dialog-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:16px 22px 22px}.confirm-dialog .dialog-card> .confirm-copy{padding:18px 22px 4px;margin:0;font-size:15px;color:var(--muted)}.delete-confirm{background:#a34e4e;border:1px solid #a34e4e;color:white;min-height:48px;border-radius:14px;padding:11px 18px;font-size:14px;font-weight:700}.delete-confirm:hover{background:#813b3b}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:850px){.profiles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gift-grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+ body{font-size:16px}.hero{min-height:320px;background-position:38% center}.topbar{align-items:flex-start}.hero-copy{padding-bottom:29px}main{padding:0 15px 34px}
+ .home-view,.letter-view{padding-top:27px}.welcome-copy{margin-bottom:20px}.welcome-copy>p:last-child{font-size:14px}
+ .name-form{padding:18px 16px;margin-bottom:29px;border-radius:18px}.name-form-row{flex-direction:column}.name-form .btn{width:100%}
+ .profiles-grid{grid-template-columns:1fr;gap:10px}.profile-tile{min-height:78px;border-radius:17px}.profile-info strong{font-size:20px}
+ .family-list-head h3{font-size:22px}.letter-toolbar{margin-bottom:17px}.shared-note{font-size:11px}.letter-heading{align-items:flex-start;flex-direction:column}.add-button{width:100%;min-height:52px}
+ .gift-card{grid-template-columns:104px minmax(0,1fr);min-height:132px;border-radius:16px}.gift-media{min-height:132px}.gift-media img{max-height:165px}.gift-copy{padding:15px 50px 13px 13px}.gift-copy h3{font-size:18px;margin:2px 0 10px}
+ .gift-icon-button{width:42px;height:42px;top:8px;right:8px}.gift-edit{top:56px}
+ .letter-bottom-actions{justify-content:center}.letter-bottom-actions .btn{width:100%}
+ .dialog{width:calc(100% - 16px);border-radius:20px}.dialog-heading{padding:18px 18px 16px}.dialog-fields{padding:18px 18px 5px}.dialog-actions{padding:14px 18px 18px;display:grid;grid-template-columns:1fr 1fr}.dialog-actions .btn,.dialog-actions button{width:100%;min-height:50px}
+ .closing{margin-top:29px}.signature{font-size:21px}
 }
-.hero:after{content:"";position:absolute;inset:0;border-bottom:1px solid #d6bd8b88;pointer-events:none;z-index:-1}
-.topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px clamp(20px,5vw,68px)}
-.wordmark{font-size:10px;font-weight:700;letter-spacing:.23em;text-transform:uppercase;color:#f2e6cf;white-space:nowrap}
-.wordmark:before{content:"✦";color:var(--gold-light);margin-right:10px;font-size:14px}
-.nav{display:flex;gap:17px;flex-wrap:wrap;justify-content:flex-end}
-.nav a{font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#f7f1e7;border-bottom:1px solid transparent;padding:4px 0}
-.nav a:hover{border-color:var(--gold-light)}
-.hero-copy{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:0 0 52px}
-.kicker{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#e3c991;margin:0 0 13px}
-h1{font:normal clamp(40px,6.2vw,74px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:0 0 14px;max-width:760px;text-shadow:0 3px 24px #0006}
-.hero-sub{font:italic 17px/1.5 Georgia,serif;color:#f1e8d8;margin:0;max-width:560px}
-.hero-stamp{position:absolute;right:0;bottom:55px;border:1px solid #ddc492aa;color:#e6d5b2;padding:9px 13px;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
-main{max-width:1120px;margin:0 auto;padding:0 28px 46px}
-.intro{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:32px 0 26px;border-bottom:1px solid var(--line);align-items:start}
-.intro-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);font-weight:700;padding-top:5px}
-.intro p{font:16px/1.72 Georgia,'Times New Roman',serif;color:#3b4352;margin:0;max-width:790px}
-.intro p strong{color:var(--wine);font-weight:normal;font-style:italic}
-.section{padding:39px 0 7px;scroll-margin-top:16px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.section-label{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);font-weight:700;margin:0 0 5px}
-h2{font:normal 32px/1.08 Georgia,'Times New Roman',serif;color:var(--night);margin:0;letter-spacing:-.02em}
-.section-note{font-size:11px;color:var(--muted);max-width:310px;text-align:right;margin:0}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.gift-card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden;display:grid;grid-template-columns:145px minmax(0,1fr);min-height:164px;box-shadow:0 5px 16px #1a23330a}
-.media{background:#eee9df;display:flex;align-items:center;justify-content:center;min-height:164px;overflow:hidden}
-.media img{width:100%;height:100%;max-height:204px;object-fit:contain;display:block;padding:9px}
-.media.photo img{padding:0;object-fit:cover}
-.media.book img{object-fit:contain;padding:8px;background:#eee9df;max-height:220px}
-.media.soft img{object-fit:contain;padding:12px}
-.content{padding:15px 16px 14px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.meta{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--wine);margin:0 0 6px}
-h3{font:normal 20px/1.14 Georgia,'Times New Roman',serif;color:var(--night);margin:0 0 7px}
-.description{font-size:11px;line-height:1.52;color:var(--muted);margin:0 0 10px}
-.detail{font-size:10px;line-height:1.4;color:#8a7b67;margin:-3px 0 9px}
-.card-bottom{margin-top:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.link{display:inline-flex;align-items:center;gap:8px;background:var(--night);color:#fff;text-decoration:none;padding:8px 11px;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;transition:background .18s ease,transform .18s ease}
-.link:after{content:"↗";font-size:12px;color:#e4c990}
-.link:hover{background:var(--wine);transform:translateY(-1px)}
-.link.quiet{background:transparent;color:var(--night);border:1px solid #d5c7ac}
-.badge{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#785b30;background:#f0e5cd;border:1px solid #e2d2b3;padding:4px 7px;margin-bottom:6px}
-.badge.high{color:#7a3444;background:#f3e5e6;border-color:#e7cbcf}
-.badge.alt{color:#5d6e5f;background:#e8eee8;border-color:#d6e0d6}
-.info-strip{margin:15px 0 2px;padding:12px 15px;border-left:3px solid var(--gold);background:#eee8dc;color:#5f6470;font-size:10px;line-height:1.55}
-.wide-card{background:var(--night);color:#fff;border-radius:12px;padding:23px 25px;display:grid;grid-template-columns:178px 1fr;gap:22px;align-items:center;overflow:hidden;position:relative}
-.wide-card:after{content:"✦";position:absolute;right:18px;top:-30px;font:140px Georgia,serif;color:#cfb27c1f;pointer-events:none}
-.wide-media{height:150px;background:#ffffff0d;display:flex;align-items:center;justify-content:center;border:1px solid #d8be8c44;border-radius:7px;overflow:hidden}
-.wide-media img{width:100%;height:100%;object-fit:contain;padding:8px}
-.wide-card .meta{color:#d8bc84}
-.wide-card h3{color:#fff;font-size:26px;max-width:650px}
-.wide-card .description{color:#d4d7dd;font-size:12px;max-width:670px}
-.wide-card .link{background:#d7bd88;color:#1b2435}
-.wide-card .link:after{color:#793a4b}
-.price-note{font-size:10px;color:#d9cba9;margin:0 0 10px}
-.closing{max-width:710px;text-align:center;margin:38px auto 0;padding:25px 0 10px;border-top:1px solid var(--line)}
-.closing p{font:italic 16px/1.65 Georgia,'Times New Roman',serif;color:#5c6170;margin:0 0 10px}
-.signature{font:italic 24px Georgia,serif;color:var(--wine)}
-.footer{margin:22px auto 0;text-align:center;color:#8a8b91;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:16px 10px 28px}
-.actions button{font:700 9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:11px 15px;border:1px solid var(--night);background:var(--night);color:#fff;border-radius:3px;cursor:pointer}
-.actions button.secondary{background:transparent;color:var(--night)}
-.actions button:hover{background:var(--wine);border-color:var(--wine);color:#fff}
-@media(max-width:780px){
- .hero{min-height:410px;background-position:38% center}.topbar{align-items:flex-start}.nav{gap:9px 13px;max-width:62%}.nav a{font-size:9px}
- .hero-copy{padding-bottom:38px}main{padding:0 18px 34px}.intro{grid-template-columns:1fr;gap:8px;padding:25px 0 21px}
- .cards{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.section-note{text-align:left}
- .gift-card{grid-template-columns:122px minmax(0,1fr);min-height:150px}.media{min-height:150px}.content{padding:13px}
- .wide-card{grid-template-columns:120px 1fr;padding:17px;gap:14px}.wide-media{height:130px}.wide-card h3{font-size:23px}
-}
-@media(max-width:460px){
- .nav{display:none}.hero{min-height:370px}.hero-copy{width:calc(100% - 36px)}h1{font-size:43px}.hero-sub{font-size:15px}
- .gift-card{grid-template-columns:105px minmax(0,1fr)}.media{min-height:142px}.content{padding:11px}
- .content h3{font-size:18px}.description{font-size:10px}.wide-card{grid-template-columns:1fr}.wide-media{height:120px}
+@media(max-width:380px){.wordmark{font-size:8px}.family-pill{font-size:9px}.gift-card{grid-template-columns:90px minmax(0,1fr)}.gift-copy h3{font-size:17px}}
+@media print{
+ @page{size:A4;margin:10mm}body{background:#fff;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.hero{min-height:175px;height:175px;background-position:center 41%;break-inside:avoid}.topbar,.letter-toolbar,.letter-bottom-actions,.gift-icon-button{display:none!important}.hero-copy{padding:0 20px 16px;width:100%}.kicker{font-size:8px;margin-bottom:5px}h1{font-size:38px;margin-bottom:4px}.hero-sub{font-size:10px}main{max-width:none;padding:0}.home-view{display:none!important}.letter-view{padding:12px 0 0}.letter-heading{padding-bottom:7px}h2{font-size:24px}.letter-count{font-size:8px}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.gift-card{grid-template-columns:90px 1fr;min-height:100px;break-inside:avoid;box-shadow:none;border-radius:10px}.gift-media{min-height:100px}.gift-media img{max-height:125px;padding:5px}.gift-copy{padding:8px}.gift-copy h3{font-size:14px}.gift-link{font-size:8px;min-height:25px;padding:5px 7px}.closing{margin-top:18px;padding-top:12px}.closing p{font-size:11px}.signature{font-size:17px}.footer-mark{margin-top:8px;font-size:7px}}
+
+/* Categories, priority and small personal notes */
+.field select,.field textarea{width:100%;min-width:0;min-height:48px;padding:11px 14px;border:1px solid #d8d1c5;border-radius:13px;background:#fff;color:var(--ink);font:16px/1.4 Arial,Helvetica,sans-serif;outline:none}
+.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b89a6525}
+.field textarea{resize:vertical;min-height:72px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.text-action{align-self:flex-start;border:0;background:transparent;color:var(--wine);font-size:12px;font-weight:700;padding:3px 0;min-height:28px}
+.text-action:hover{text-decoration:underline}
+.special-check{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #e6d7b8;border-radius:13px;background:#faf5e8;color:#6e542f;font-size:14px;font-weight:700}
+.special-check input{width:19px;height:19px;accent-color:#927243;flex:0 0 auto}
+.category-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;flex-wrap:wrap}
+.category-filters{display:flex;align-items:center;gap:7px;min-width:0;flex:1;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}
+.category-filter{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:38px;padding:7px 12px;border:1px solid #dfd5c4;border-radius:22px;background:#fffdf8;color:#51596a;font-size:12px;font-weight:600}
+.category-filter span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:12px;background:#f0ece4;color:#737987;font-size:10px}
+.category-filter.active{border-color:#9c845b;background:#f2ead8;color:#604b2c}
+.category-filter.active span{background:#e2d3b2;color:#604b2c}
+.category-manage{min-height:38px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.gift-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 38px 5px 0}
+.gift-tag{display:inline-flex;align-items:center;min-height:22px;padding:3px 8px;border-radius:12px;font-size:10px;line-height:1.2;font-weight:700}
+.category-tag{background:#eee9df;color:#615b50}
+.priority-medium{background:#f1eee4;color:#846a37}
+.priority-high{background:#f4e5e6;color:#813b4b}
+.special-tag{background:#f6edda;color:#86652d;border:1px solid #ead8b4}
+.gift-note{margin:0 0 10px;color:#686e78;font:italic 12px/1.5 Georgia,'Times New Roman',serif;overflow-wrap:anywhere}
+.category-no-results{padding:18px;text-align:center;border:1px dashed #d1c4ad;border-radius:16px;color:var(--muted);background:#fffdf86e}
+.category-dialog-body{padding:18px 22px 4px}
+.dialog-help{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.category-list{display:grid;gap:7px;max-height:250px;overflow:auto}
+.category-manage-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.category-manage-row>span{min-width:0;overflow-wrap:anywhere;font-size:14px;color:var(--ink)}
+.category-manage-row>div{display:flex;gap:5px;flex:0 0 auto}
+.mini-action{min-height:34px;padding:5px 9px;border:1px solid #e1d7c6;border-radius:10px;background:#f4f0e8;color:var(--night);font-size:11px;font-weight:700}
+.mini-action.danger{width:35px;font-size:18px;color:var(--wine)}
+.category-empty{padding:13px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:12px}
+.category-create-form{display:grid;gap:7px;padding-top:16px;margin-top:12px;border-top:1px solid var(--line)}
+.category-create-form label{font-size:13px;font-weight:700;color:var(--wine)}
+.category-create-row{display:flex;gap:8px;align-items:center}
+.category-create-row input{min-width:0;flex:1;min-height:46px;padding:10px 13px;border:1px solid #d8d1c5;border-radius:12px;background:white;font-size:15px}
+.category-create-row .btn{min-height:46px;padding:9px 14px}
+.inline-error{min-height:16px;margin:0;color:#9a4141;font-size:12px}
+
+@media(max-width:600px){
+ .field-grid{grid-template-columns:1fr;gap:14px}
+ .category-toolbar{align-items:stretch}
+ .category-filters{width:100%;flex-basis:100%}
+ .category-manage{width:100%;min-height:44px}
+ .gift-tags{margin-right:38px}
+ .gift-tag{font-size:9px}
+ .gift-note{font-size:12px}
+ .category-dialog-body{padding:16px 18px 4px}
+ .category-create-row{align-items:stretch}
+ .category-create-row .btn{min-width:92px}
+ .category-manage-row{padding:9px}
+ .special-check{min-height:48px}
 }
 @media print{
- @page{size:A4;margin:10mm 11mm}
- html{scroll-behavior:auto}body{background:#fff;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .hero{min-height:175px;height:175px;background-position:center 41%;break-inside:avoid}
- .topbar,.nav,.actions{display:none!important}.hero-copy{width:100%;padding:0 20px 17px}
- .kicker{font-size:8px;margin-bottom:6px}h1{font-size:39px;margin-bottom:5px}.hero-sub{font-size:11px}.hero-stamp{display:none}
- main{max-width:none;padding:0}.intro{grid-template-columns:105px 1fr;gap:12px;padding:14px 0}
- .intro p{font-size:11px;line-height:1.5}.section{padding:18px 0 2px;break-inside:auto}
- .section-head{margin-bottom:9px;padding-bottom:7px}h2{font-size:23px}.section-note{font-size:9px}
- .cards{gap:8px}.gift-card{grid-template-columns:100px 1fr;min-height:120px;break-inside:avoid;box-shadow:none}
- .media{min-height:120px}.media img{max-height:150px;padding:5px}.content{padding:9px}
- .meta{font-size:7px;margin-bottom:4px}h3{font-size:15px;margin-bottom:4px}.description{font-size:8px;line-height:1.35;margin-bottom:6px}
- .detail{font-size:7px;margin-bottom:5px}.link{font-size:7px;padding:6px 8px}
- .badge{font-size:6px;padding:3px 5px}.info-strip{font-size:8px;padding:8px 10px}
- .wide-card{grid-template-columns:125px 1fr;padding:12px;gap:13px;break-inside:avoid}
- .wide-media{height:105px}.wide-card h3{font-size:19px}.wide-card .description{font-size:9px}
- .closing{margin-top:20px;padding-top:14px}.closing p{font-size:11px}.signature{font-size:18px}.footer{margin-top:9px;font-size:7px}
- a{color:inherit;text-decoration:none}
+ .category-toolbar{display:none!important}
+ .gift-tags{margin-bottom:3px}
+ .gift-tag{font-size:6px;min-height:15px;padding:2px 5px}
+ .gift-note{font-size:8px;margin-bottom:4px}
 }
+
+
+/* Adaptació específica per a mòbils en vertical */
+html, body { max-width: 100%; overflow-x: hidden; }
+button, input, select, textarea { touch-action: manipulation; }
+.local-storage-note {
+  max-width: 620px;
+  margin: 15px auto 0;
+  color: #777b83;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  .profiles-grid { grid-template-columns: minmax(0, 1fr); }
+  .gift-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .hero { min-height: 290px; background-position: 50% 35%; }
+  .topbar { padding: 15px 16px; }
+  .wordmark { max-width: 68%; font-size: 9px; line-height: 1.4; }
+  .family-pill { padding: 7px 10px; font-size: 9px; }
+  .hero-copy { width: calc(100% - 34px); padding-bottom: 25px; }
+  h1 { font-size: clamp(35px, 10vw, 48px); line-height: 1.02; }
+  .hero-sub { font-size: 15px; max-width: 34ch; }
+  main { padding: 0 14px 30px; }
+  .home-view, .letter-view { padding-top: 24px; }
+  .welcome-copy { text-align: left; margin-bottom: 17px; }
+  .welcome-copy h2 { font-size: 30px; }
+  .welcome-copy > p:last-child { font-size: 14px; }
+  .name-form { padding: 16px; margin-bottom: 25px; border-radius: 17px; }
+  .name-form-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .name-form input { min-height: 52px; }
+  .name-form .btn { width: 100%; min-height: 52px; }
+  .family-list-head { align-items: baseline; flex-wrap: wrap; gap: 5px 10px; }
+  .family-list-head h3 { font-size: 22px; }
+  .profiles-grid { gap: 9px; }
+  .profile-tile { min-height: 72px; border-radius: 16px; padding: 12px 14px; }
+  .profile-initial { width: 42px; height: 42px; flex-basis: 42px; }
+  .letter-toolbar { margin-bottom: 17px; }
+  .shared-note { font-size: 10px; white-space: normal; text-align: right; }
+  .letter-heading { align-items: stretch; flex-direction: column; gap: 13px; }
+  .letter-heading h2 { font-size: 30px; overflow-wrap: anywhere; }
+  .add-button { width: 100%; min-height: 52px; }
+  .category-toolbar { align-items: stretch; gap: 9px; }
+  .category-filters { width: 100%; flex-basis: 100%; padding-bottom: 7px; }
+  .category-filter { min-height: 42px; }
+  .category-manage { width: 100%; min-height: 46px; }
+  .gift-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .gift-card { display: flex; flex-direction: column; min-height: 0; border-radius: 17px; }
+  .gift-media { width: 100%; min-height: 0; height: 170px; max-height: 190px; }
+  .gift-media.empty-media { height: 58px; min-height: 58px; max-height: 58px; }
+  .gift-media.empty-media .media-placeholder { min-height: 58px; font-size: 24px; }
+  .gift-media img { width: 100%; height: 100%; max-height: 190px; object-fit: contain; padding: 8px; }
+  .gift-media.photo img { object-fit: contain; padding: 6px; }
+  .gift-copy { padding: 13px 14px 15px; }
+  .gift-copy h3 { font-size: 20px; margin: 1px 0 9px; }
+  .gift-tags { margin: 0 0 5px; }
+  .gift-tag { min-height: 24px; font-size: 10px; }
+  .gift-note { font-size: 13px; margin-bottom: 10px; }
+  .gift-link { min-height: 43px; font-size: 13px; }
+  .gift-icon-button { top: 9px; right: 9px; width: 42px; height: 42px; }
+  .gift-edit { top: 9px; right: 58px; }
+  .letter-empty { padding: 34px 16px; }
+  .letter-bottom-actions { margin-top: 15px; }
+  .letter-bottom-actions .btn { width: 100%; min-height: 52px; }
+  .dialog { width: calc(100% - 14px); max-width: none; max-height: calc(100dvh - 14px); margin: auto; border-radius: 19px; overflow-y: auto; }
+  .dialog-heading { padding: 17px 17px 15px; border-radius: 18px 18px 0 0; }
+  .dialog-heading h2 { font-size: 25px; }
+  .dialog-fields { padding: 16px 17px 5px; gap: 14px; }
+  .field-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .field input:not([type=file]), .field select, .field textarea { min-height: 50px; font-size: 16px; }
+  .field textarea { min-height: 78px; }
+  .file-input { width: 100%; min-height: 48px; font-size: 14px; }
+  .special-check { min-height: 50px; }
+  .dialog-actions { position: sticky; bottom: 0; padding: 12px 17px 16px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; background: var(--card); }
+  .dialog-actions .btn, .dialog-actions button { min-height: 50px; width: 100%; }
+  .category-dialog-body { padding: 15px 17px 4px; }
+  .category-list { max-height: min(34vh, 250px); }
+  .category-manage-row { min-height: 48px; }
+  .mini-action { min-height: 40px; }
+  .mini-action.danger { width: 40px; }
+  .category-create-row { align-items: stretch; }
+  .category-create-row input { min-height: 48px; font-size: 16px; }
+  .category-create-row .btn { min-height: 48px; }
+  .local-storage-note { font-size: 10px; }
+  .closing { margin-top: 25px; }
+  .closing p { font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .wordmark { font-size: 8px; letter-spacing: .13em; }
+  .family-pill { font-size: 8px; padding: 6px 8px; }
+  .hero { min-height: 270px; }
+  .dialog-actions { grid-template-columns: minmax(0,1fr); }
+}
+@media print {
+  .local-storage-note, .status-message, .gift-icon-button { display: none !important; }
+  .gift-card { break-inside: avoid; }
+}
+
 </style>
+
 </head>
 <body>
-<header class="hero">
- <div class="topbar">
-  <div class="wordmark">Correspondència reial · Nadal 2026</div>
-  <nav class="nav" aria-label="Navegació de la carta">
-   <a href="#roba">Roba</a><a href="#tecnologia">Tecnologia</a><a href="#llibres">Llibres</a><a href="#targetes">Targetes</a><a href="#altres">Altres idees</a>
-  </nav>
- </div>
- <div class="hero-copy">
-  <p class="kicker">Nit de Reis · 5 de gener</p>
-  <h1>La meva carta als Reis d'Orient</h1>
-  <p class="hero-sub">Una llista de desitjos, idees i alguna petició que potser és una mica massa ambiciosa.</p>
-  <div class="hero-stamp">Preparada per Raül</div>
- </div>
-</header>
-<main>
- <section class="intro" aria-label="Introducció">
-  <div class="intro-label">Estimats Reis d'Orient</div>
-  <p>Un any més, us faig arribar una selecció de coses que em farien molta il·lusió. Hi trobareu roba, tecnologia, llibres i altres idees. He separat els regals per categories perquè sigui més fàcil consultar-los. <strong>No cal que hi siguin tots: qualsevol sorpresa serà benvinguda.</strong></p>
- </section>
+  <header class="hero">
+    <div class="hero-shade"></div>
+    <div class="topbar"><span class="wordmark">Correspondència reial · Nadal 2026</span><span class="family-pill">Carta local</span></div>
+    <div class="hero-copy">
+      <p class="kicker">Nit de Reis</p>
+      <h1>La carta als Reis d'Orient</h1>
+      <p class="hero-sub">Una carta per a cadascú, plena de petits desitjos i il·lusions.</p>
+    </div>
+  </header>
 
- <section class="section" id="roba">
-  <div class="section-head">
-   <div><p class="section-label">01 · Estil personal</p><h2>Roba i complements</h2></div>
-   <p class="section-note">Peces de roba i accessoris que he anat guardant.</p>
-  </div>
-  <div class="cards" id="clothing-cards"></div>
-  <div class="info-strip">Les dues opcions de calçat són alternatives. No cal demanar tots dos parells.</div>
- </section>
+  <main>
+    <section id="homeView" class="home-view">
+      <div class="welcome-copy">
+        <p class="eyebrow">Benvinguts a casa</p>
+        <h2>Qui fa la carta?</h2>
+        <p>Escriu el teu nom per obrir la teva carta o crear-ne una de nova.</p>
+      </div>
+      <form id="openProfileForm" class="name-form">
+        <label for="profileName">El teu nom</label>
+        <div class="name-form-row">
+          <input id="profileName" name="name" maxlength="36" autocomplete="name" placeholder="Escriu el teu nom" required>
+          <button class="btn primary" id="openProfileBtn" type="submit">Continuar <span aria-hidden="true">›</span></button>
+        </div>
+      </form>
+      <div class="family-list-head">
+        <h3>Les teves cartes</h3>
+        <span id="profileCount" class="count-label"></span>
+      </div>
+      <div id="profilesGrid" class="profiles-grid" aria-live="polite"></div>
+      <div id="homeEmpty" class="empty-state" hidden>
+        <span class="empty-star">✦</span>
+        <p>Encara no tens cap carta en aquest dispositiu. Escriu el teu nom per començar.</p>
+      </div>
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+      <p class="local-storage-note">Les cartes es guarden només en aquest dispositiu i navegador. Per compartir-ne una, desa-la en PDF.</p>
+    </section>
 
- <section class="section" id="tecnologia">
-  <div class="section-head">
-   <div><p class="section-label">02 · Estudi i lleure digital</p><h2>Informàtica i electrònica</h2></div>
-   <p class="section-note">Accessoris per estudiar, crear, jugar i escoltar música.</p>
-  </div>
-  <div class="cards" id="tech-cards"></div>
- </section>
+    <section id="letterView" class="letter-view" hidden>
+      <div class="letter-toolbar">
+        <button id="backBtn" class="back-button" type="button"><span aria-hidden="true">‹</span> Totes les cartes</button>
+        <span class="shared-note">Desada en aquest dispositiu</span>
+      </div>
+      <div class="letter-heading">
+        <div>
+          <p class="eyebrow">La teva llista</p>
+          <h2 id="letterTitle">Carta de...</h2>
+          <p id="letterCount" class="letter-count"></p>
+        </div>
+        <button id="addGiftBtn" class="btn primary add-button" type="button"><span aria-hidden="true">＋</span> Afegir desig</button>
+      </div>
+      <div id="categoryToolbar" class="category-toolbar" hidden>
+        <div id="categoryFilters" class="category-filters" aria-label="Filtrar per categoria"></div>
+        <button id="manageCategoriesBtn" class="btn subtle category-manage" type="button">Gestionar categories</button>
+      </div>
+      <div id="giftGrid" class="gift-grid" aria-live="polite"></div>
+      <div id="giftNoResults" class="category-no-results" hidden>No hi ha desitjos en aquesta categoria.</div>
+      <div id="giftEmpty" class="empty-state letter-empty" hidden>
+        <span class="empty-star">✦</span>
+        <h3>Aquesta carta encara és buida</h3>
+        <p>Quan vulguis, afegeix-hi el primer desig.</p>
+        <button id="emptyAddGiftBtn" class="btn primary" type="button">＋ Afegir el primer desig</button>
+      </div>
+      <div class="letter-bottom-actions"><button id="printBtn" class="btn subtle" type="button">Desar o compartir en PDF</button></div>
+    </section>
 
- <section class="section" id="llibres">
-  <div class="section-head">
-   <div><p class="section-label">03 · Lectura</p><h2>Llibres</h2></div>
-   <p class="section-note">Les dues cobertes originals de David Romero.</p>
-  </div>
-  <div class="cards" id="book-cards"></div>
- </section>
+    <footer class="closing">
+      <p>Que aquesta nit sigui plena d'il·lusió i bons moments.</p>
+      <span class="signature">Amb il·lusió</span>
+      <span class="footer-mark">Nadal 2026 · Correspondència reial</span>
+    </footer>
+  </main>
 
- <section class="section" id="targetes">
-  <div class="section-head">
-   <div><p class="section-label">04 · Llibertat per triar</p><h2>Targetes regal</h2></div>
-   <p class="section-note">Una opció pràctica per escollir alguna cosa més endavant.</p>
-  </div>
-  <div class="cards" id="card-cards"></div>
- </section>
+  <dialog id="giftDialog" class="dialog">
+    <form id="giftForm" class="dialog-card">
+      <div class="dialog-heading"><p class="eyebrow">La teva carta</p><h2 id="giftDialogTitle">Afegir un desig</h2></div>
+      <div class="dialog-fields">
+        <div class="field">
+          <label for="giftTitle">Què t'agradaria? *</label>
+          <input id="giftTitle" maxlength="120" required placeholder="Escriu el regal que t'agradaria">
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="giftCategory">Categoria <span>(opcional)</span></label>
+            <select id="giftCategory"><option value="">Sense categoria</option></select>
+            <button id="giftCategoryManageBtn" class="text-action" type="button">+ Crear o gestionar categories</button>
+          </div>
+          <div class="field">
+            <label for="giftPriority">Prioritat</label>
+            <select id="giftPriority">
+              <option value="normal">Normal</option>
+              <option value="medium">Mitjana</option>
+              <option value="high">Alta</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="giftNote">Comentari <span>(opcional)</span></label>
+          <textarea id="giftNote" rows="2" maxlength="500" placeholder="Un detall, una talla o alguna cosa que vulguis explicar..."></textarea>
+        </div>
+        <label class="special-check"><input id="giftSpecial" type="checkbox"><span>Em faria molta il·lusió</span></label>
+        <div class="field">
+          <label for="giftUrl">Enllaç <span>(opcional)</span></label>
+          <input id="giftUrl" type="url" inputmode="url" maxlength="2000" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label for="giftImageFile">Fotografia <span>(opcional)</span></label>
+          <input id="giftImageFile" class="file-input" type="file" accept="image/*">
+          <span class="field-help">Pots fer una foto o triar-ne una del dispositiu.</span>
+          <div class="image-preview-wrap"><img id="imagePreview" class="image-preview" alt="Previsualització de la fotografia" hidden><button id="removeImageBtn" class="remove-image" type="button" hidden>Treure la foto</button></div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn subtle" type="button" data-close="giftDialog">Cancel·lar</button>
+        <button class="btn primary" id="saveGiftBtn" type="submit">Desar desig</button>
+      </div>
+    </form>
+  </dialog>
 
- <section class="section" id="altres">
-  <div class="section-head">
-   <div><p class="section-label">05 · Altres desitjos</p><h2>Petits capricis i experiències</h2></div>
-   <p class="section-note">Alguns regals més oberts, o que depenen de dates i disponibilitat.</p>
-  </div>
-  <div class="cards" id="other-cards"></div>
- </section>
+  <dialog id="categoryDialog" class="dialog category-dialog">
+    <div class="dialog-card">
+      <div class="dialog-heading"><p class="eyebrow">La teva carta</p><h2>Les teves categories</h2></div>
+      <div class="category-dialog-body">
+        <p class="dialog-help">Aquestes categories només apareixen a la teva carta.</p>
+        <div id="categoryList" class="category-list"></div>
+        <form id="categoryForm" class="category-create-form">
+          <label for="categoryName">Nova categoria</label>
+          <div class="category-create-row"><input id="categoryName" maxlength="40" placeholder="Ex. Experiències" required><button id="saveCategoryBtn" class="btn primary" type="submit">Afegir</button></div>
+          <p id="categoryError" class="inline-error" role="alert"></p>
+        </form>
+      </div>
+      <div class="dialog-actions"><button class="btn subtle" type="button" data-close="categoryDialog">Tancar</button></div>
+    </div>
+  </dialog>
 
- <section class="section" id="impossible">
-  <div class="section-head">
-   <div><p class="section-label">06 · La secció dels somnis grossos</p><h2>Flipades històriques impossibles</h2></div>
-   <p class="section-note">Per posar-hi una mica d'ambició. Aquesta ja no és tan impossible.</p>
-  </div>
-  <article class="wide-card">
-   <div class="wide-media"><img src="https://media.game.es/COVERV2/3D_L/p06/p06292.png" alt="Pack Nintendo Switch 2 amb The Legend of Zelda: Ocarina of Time" onerror="this.onerror=null;this.src='assets/regal-placeholder.svg'"></div>
-   <div>
-    <p class="meta">Capritx de dimensions reials</p>
-    <h3>Nintendo Switch 2 + The Legend of Zelda: Ocarina of Time</h3>
-    <p class="description">La nova versió de l'aventura clàssica per a Nintendo Switch 2, amb gràfics i banda sonora renovats i mecàniques modernitzades.</p>
-    <p class="price-note">Pack de consola i joc: 479,99 € a la fitxa de GAME consultada l'1 de desembre de 2026. Disponibilitat a confirmar.</p>
-    <p class="price-note" style="color:#f0d7a4;font-style:italic;font-size:12px;max-width:680px">I una cosa més, Reis: si em porteu aquest pack, podeu donar la resta de la llista per cancel·lada. Accepto quedar-me sense cap altre regal a canvi de la Nintendo Switch 2 + Ocarina of Time. Tracte fet.</p>
-    <a class="link" href="https://www.game.es/consola-nintendo-switch-2-the-legend-of-zelda-ocarina-of-time/p06292" target="_blank" rel="noopener noreferrer">Veure el pack a GAME</a>
-   </div>
-  </article>
- </section>
+  <dialog id="editCategoryDialog" class="dialog">
+    <form id="editCategoryForm" class="dialog-card">
+      <div class="dialog-heading"><p class="eyebrow">La teva carta</p><h2>Canviar categoria</h2></div>
+      <div class="dialog-fields"><div class="field"><label for="editCategoryName">Nom</label><input id="editCategoryName" maxlength="40" required></div><p id="editCategoryError" class="inline-error" role="alert"></p></div>
+      <div class="dialog-actions"><button id="cancelEditCategoryBtn" class="btn subtle" type="button">Cancel·lar</button><button id="renameCategoryBtn" class="btn primary" type="submit">Desar</button></div>
+    </form>
+  </dialog>
 
- <section class="section" id="desig-especial">
-  <div class="section-head">
-   <div><p class="section-label">07 · Petició fora de catàleg</p><h2>Un desig especial</h2></div>
-  </div>
-  <article class="wide-card">
-   <div class="wide-media"><img src="assets/vox-trencat.svg" alt="Emblema de VOX trencat per la meitat"></div>
-   <div>
-    <p class="meta">Desig no material</p>
-    <h3>Que es dissolgui VOX</h3>
-    <p class="description">Un desig expressat amb una mica de simbolisme i una esquerda ben gran al mig.</p>
-   </div>
-  </article>
- </section>
-
- <section class="closing">
-  <p>Gràcies per llegir la carta i per mantenir viva la màgia d'aquesta nit. Tant de bo alguna d'aquestes sorpreses pugui aparèixer sota l'arbre.</p>
-  <div class="signature">Amb il·lusió, Raül</div>
-  <div class="footer">Correspondència reial · Nadal 2026</div>
- </section>
- <div class="actions">
-  <button onclick="window.print()">Imprimeix / Desa com a PDF</button>
-  <button class="secondary" onclick="copyLink()">Copia l'enllaç de la carta</button>
- </div>
-</main>
+  <dialog id="deleteDialog" class="dialog confirm-dialog">
+    <div class="dialog-card">
+      <div class="dialog-heading"><p class="eyebrow">Confirmació</p><h2 id="deleteDialogTitle">Eliminar aquest desig?</h2></div>
+      <p id="deleteMessage" class="confirm-copy">Vols eliminar aquest desig de la carta?</p>
+      <div class="dialog-actions">
+        <button id="cancelDeleteBtn" class="btn subtle" type="button">No, tornar</button>
+        <button id="confirmDeleteBtn" class="btn delete-confirm" type="button">Sí, eliminar</button>
+      </div>
+    </div>
+  </dialog>
 <script>
-const clothing = [
- {name:"Samarreta oversize de KOI",source:"Movistar KOI",priority:"Prioritat alta",image:"https://shop.movistarkoi.gg/cdn/shop/files/1777997822_4b429d30_Trasera_600x_crop_center.png?v=1778150252",imageClass:"soft",description:"Samarreta oficial de Movistar KOI, model Sarek, de color negre i tall oversize.",url:"https://shop.movistarkoi.gg/products/t-shirt-top-hombre-authentic-sarek-koi-oversize-black-322p5rw-movistar-koi-005?variant=48137955344625"},
- {name:"Una altra samarreta xula",source:"Temu",priority:"Prioritat mitjana",image:"https://img.kwcdn.com/product/fancy/4e90c571-ca62-4aac-a1e8-4da1d40bc5a5.jpg",description:"Una segona samarreta amb un disseny gràfic que m'ha cridat l'atenció.",url:"https://www.temu.com/goods.html?goods_id=601100381493599&sku_id=17595833777756"},
- {name:"Vambes d'hivern",source:"Temu · Talla 44",priority:"Prioritat mitjana",image:"https://img.kwcdn.com/product/fancy/6614d7eb-01a7-45b0-bb89-c07c62cc62e2.jpg",imageClass:"photo",description:"Vambes d'hivern amb folre càlid, cordons i sola gruixuda. Talla 44.",url:"https://www.temu.com/es/zapatillas-informales-de-invierno-para-hombre-de-cana--con--gruesa-con-cordones-forradas-de-felpa--de--uso--de--extraancho-zapatos-de--extraancho-para-hombre-g-607122163121499.html?sku_id=112390838466836"},
- {name:"Pantalons de cama ampla",source:"Temu",priority:"Nou desig",image:"https://img.kwcdn.com/product/fancy/8b145407-da0d-4167-89c8-ad3aaac6bfe4.jpg",imageClass:"photo",description:"Pantalons amples, amb cintura ajustable amb cordó i una caiguda drapejada.",url:"https://www.temu.com/es/pantalones-de--de-pierna-ancha-para-hombre--americano-con-cordon-de-borlas-de-cuerda-de-arpillera-cintura--y-pantalones-casuales-drapeados-para-ropa---de---actividades-al-aire-libre-y-deportes-g-607229537276584.html?top_gallery_url=https%3A%2F%2Fimg.kwcdn.com%2Fproduct%2Ffancy%2F8b145407-da0d-4167-89c8-ad3aaac6bfe4.jpg&spec_id=3002&spec_gallery_id=421872&refer_page_sn=10009&freesia_scene=2&_oak_freesia_scene=2&_oak_rec_ext_1=MTgyNg&_oak_gallery_order=454943847%2C1555351452%2C1214938962%2C183016848%2C2117819235&_oak_name_id=3128680150897337828&_oak_mp_inf=EKil96baiIoBGiA1MzQyNjlkNTIxNWQ0MTAzYjExOGEwYTVmNDYzODI3ZCDKwciCozQ%3D&spec_ids=3002%2C16080&search_key=pantalones%20oversize%20aura"},
- {name:"Jaqueta",source:"Temu",priority:"Nou desig",image:"assets/jaqueta.webp",imageClass:"photo",description:"Jaqueta esportiva negra i blanca amb detalls gràfics inspirats en el Japó.",url:"https://share.temu.com/aY07scRK5uB"},
- {name:"Camisa",source:"Temu",priority:"Nou desig",image:"assets/camisa.webp",imageClass:"photo",description:"Polo de color marfil amb coll blau marí i un gràfic negre al davant.",url:"https://share.temu.com/1iPmz0M2GqB"},
- {name:"Sabates",source:"Temu",priority:"Nou desig",image:"assets/sabates.webp",imageClass:"photo",description:"Sabates blanques d'estil esportiu, amb cordons i sola gruixuda.",url:"https://share.temu.com/uxQYqYG5R4B"},
- {name:"Pack d'anells ovalats",source:"Bershka · Plata",priority:"Nou desig",image:"assets/regal-placeholder.svg",imageClass:"soft",caption:"Vista prèvia no recuperable de la fitxa",description:"Pack d'anells ovalats platejats, referència 3345/678/808.",url:"https://www.bershka.com/es/pack-anillos-ovalados-c0p227531257.html?colorId=808"}
-];
-const technology = [
- {name:"Tauleta gràfica",source:"Amazon",priority:"Prioritat alta",image:"assets/tauleta-grafica.webp",imageClass:"soft",description:"Per prendre apunts amb més comoditat, estudiar i dibuixar quan tingui temps.",url:"https://amzn.eu/d/012ph4gm"},
- {name:"Auriculars Bluetooth",source:"Amazon",priority:"Prioritat alta",image:"https://down-th.img.susercontent.com/file/sg-11134201-7rdyd-m1jnp45c5a2l67",description:"Auriculars sense fils, còmodes i amb bon so per estudiar, jugar i escoltar música.",url:"https://amzn.eu/d/07pszwqC"}
-];
-const books = [
- {name:"El silencio de los turnos",source:"David Romero",priority:"Prioritat mitjana",image:"assets/el-silencio-de-los-turnos.jpg",imageClass:"book",description:"El llibre de David Romero. Es conserva la coberta original que ja hi havia a la web.",url:"https://amzn.eu/d/0bVLZbHw"},
- {name:"Cognitius: El silencio de los turnos",source:"David Romero",priority:"Prioritat mitjana",image:"assets/cognitius-el-silencio-de-los-turnos.jpg",imageClass:"book",description:"La coberta original de l'edició Cognitius, també de David Romero.",url:"https://amzn.eu/d/0e59ikh3"}
-];
-const cards = [
- {name:"Targeta regal de Steam",source:"Steam · 20 € orientatius",priority:"Prioritat mitjana",image:"https://tarjetadirecta.es/cdn-cgi/imagedelivery/Pk8Ky-xDyeK8TLUvfplArQ/899b7d7c-1b86-47dd-6242-01f9fc0e5500/square",description:"Saldo per comprar jocs a la botiga de PC. L'import pot ser de 20 € o similar.",url:"https://store.steampowered.com/digitalgiftcards/"},
- {name:"Targeta regal FNAC",source:"FNAC",priority:"Nou desig",image:"https://static.fnac-static.com/multimedia/Images/ES/NR/84/03/5f/6226820/1505-1.jpg",imageClass:"soft",description:"Una targeta regal per escollir llibres, tecnologia o qualsevol altra cosa de la botiga.",url:"https://www.fnac.es/Tarjetas-regalo/s127378"}
-];
-const others = [
- {name:"Dues bosses de mate amb guaranà",source:"Amazon",priority:"Nou desig",image:"assets/regal-placeholder.svg",imageClass:"soft",caption:"Vista prèvia del producte no recuperable",description:"Dues bosses del mate amb guaranà del producte seleccionat.",url:"https://amzn.eu/d/07S702qu"},
- {name:"Entrades per al MSI de València",source:"League of Legends",priority:"Regal indecís",image:"assets/msi-valencia.svg",imageClass:"soft",description:"Una entrada general o per a algun dels partits del MSI. Les dates, els equips i el tipus d'entrada encara poden variar.",url:"https://lolesports.com/",caption:"Una experiència que depèn del calendari i de la venda d'entrades"}
-];
-function esc(value){
- return String(value == null ? "" : value).replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
+'use strict';
+
+const STORAGE_KEY = 'carta-familiar-reis-github-pages-v1';
+const $ = (id) => document.getElementById(id);
+
+let profiles = [];
+let activeProfile = null;
+let activeGifts = [];
+let activeCategories = [];
+let activeCategoryFilter = 'all';
+let editingGiftId = null;
+let editingCategoryId = null;
+let selectedImageData = null;
+let existingImageData = null;
+let existingImageUrl = null;
+let pendingDeleteId = null;
+let pendingDeleteType = 'gift';
+
+function loadLocalStore() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) return { profiles: [] };
+    const parsed = JSON.parse(stored);
+    if (!parsed || !Array.isArray(parsed.profiles)) return { profiles: [] };
+    return parsed;
+  } catch {
+    return { profiles: [] };
+  }
 }
-function renderCard(item){
- const imageClass = item.imageClass ? " " + esc(item.imageClass) : "";
- const caption = item.caption ? '<p class="detail">' + esc(item.caption) + '</p>' : "";
- const badgeClass = item.priority === "Prioritat alta" ? "badge high" : (item.alternative ? "badge alt" : "badge");
- return '<article class="gift-card"><div class="media' + imageClass + '"><img src="' + esc(item.image) + '" alt="' + esc("Imatge de " + item.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'assets/regal-placeholder.svg\'"></div>' +
-  '<div class="content"><p class="meta">' + esc(item.source || "") + '</p><span class="' + badgeClass + '">' + esc(item.priority || "") + '</span>' +
-  '<h3>' + esc(item.name) + '</h3><p class="description">' + esc(item.description) + '</p>' + caption +
-  '<div class="card-bottom"><a class="link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Veure el regal</a></div></div></article>';
+
+let localStore = loadLocalStore();
+function saveLocalStore() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(localStore));
+  } catch (error) {
+    if (error?.name === 'QuotaExceededError') {
+      throw new Error('No hi ha prou espai lliure al navegador. Prova d’eliminar alguna fotografia antiga.');
+    }
+    throw new Error('Aquest navegador no ha pogut desar la carta. Comprova que permeti desar dades del lloc web.');
+  }
 }
-document.getElementById("clothing-cards").innerHTML = clothing.map(renderCard).join("");
-document.getElementById("tech-cards").innerHTML = technology.map(renderCard).join("");
-document.getElementById("book-cards").innerHTML = books.map(renderCard).join("");
-document.getElementById("card-cards").innerHTML = cards.map(renderCard).join("");
-document.getElementById("other-cards").innerHTML = others.map(renderCard).join("");
-async function copyLink(){
- const button = document.querySelector(".actions button.secondary");
- try{await navigator.clipboard.writeText(window.location.href);button.textContent="Enllaç copiat";}
- catch(error){button.textContent="Copia l'adreça del navegador";}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 }
+function validHttpUrl(value) {
+  if (!value) return true;
+  try { const url = new URL(value); return url.protocol === 'http:' || url.protocol === 'https:'; }
+  catch { return false; }
+}
+function newLocalId() {
+  return globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
+}
+
+function localApi(path, options = {}) {
+  const method = (options.method || 'GET').toUpperCase();
+  const body = options.body ? JSON.parse(options.body) : {};
+  const parts = path.split('/').filter(Boolean);
+  if (path === '/profiles' && method === 'GET') {
+    return { profiles: localStore.profiles.map(({ gifts, categories, ...profile }) => ({ ...profile, giftCount: gifts.length })) };
+  }
+  if (path === '/profiles' && method === 'POST') {
+    const name = String(body.name || '').trim().replace(/\s+/g, ' ');
+    if (name.length < 2) throw new Error('Escriu el teu nom (com a mínim dues lletres).');
+    const nameKey = (value) => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('ca');
+    let profile = localStore.profiles.find((item) => nameKey(item.name) === nameKey(name));
+    if (profile) return { profile: { ...profile, giftCount: profile.gifts.length }, created: false };
+    profile = { id: `demo-${newLocalId()}`, name, categories: [], gifts: [], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    localStore.profiles.push(profile); saveLocalStore();
+    return { profile: { ...profile, giftCount: 0 }, created: true };
+  }
+  if (parts[0] === 'profiles' && parts[1]) {
+    const profile = localStore.profiles.find((item) => item.id === parts[1]);
+    if (!profile) throw new Error('No s’ha trobat aquesta carta.');
+    if (parts.length === 2 && method === 'GET') return { profile: { id: profile.id, name: profile.name, createdAt: profile.createdAt, updatedAt: profile.updatedAt }, gifts: profile.gifts, categories: profile.categories };
+    if (parts[2] === 'categories' && method === 'POST') {
+      const name = String(body.name || '').trim().replace(/\s+/g, ' ');
+      if (name.length < 2) throw new Error('El nom de la categoria ha de tenir almenys dues lletres.');
+      if (profile.categories.some((item) => item.name.toLocaleLowerCase('ca') === name.toLocaleLowerCase('ca'))) throw new Error('Ja tens una categoria amb aquest nom.');
+      const category = { id: `demo-${newLocalId()}`, name, createdAt: new Date().toISOString() };
+      profile.categories.push(category); profile.updatedAt = new Date().toISOString(); saveLocalStore(); return { category };
+    }
+    if (parts[2] === 'categories' && parts[3] && method === 'PATCH') {
+      const category = profile.categories.find((item) => item.id === parts[3]);
+      if (!category) throw new Error('No s’ha trobat aquesta categoria.');
+      const name = String(body.name || '').trim().replace(/\s+/g, ' ');
+      if (name.length < 2) throw new Error('El nom de la categoria ha de tenir almenys dues lletres.');
+      if (profile.categories.some((item) => item.id !== category.id && item.name.toLocaleLowerCase('ca') === name.toLocaleLowerCase('ca'))) throw new Error('Ja tens una categoria amb aquest nom.');
+      category.name = name; category.updatedAt = new Date().toISOString(); profile.updatedAt = category.updatedAt; saveLocalStore(); return { category };
+    }
+    if (parts[2] === 'categories' && parts[3] && method === 'DELETE') {
+      profile.categories = profile.categories.filter((item) => item.id !== parts[3]);
+      profile.gifts.forEach((gift) => { if (gift.categoryId === parts[3]) gift.categoryId = null; });
+      profile.updatedAt = new Date().toISOString(); saveLocalStore(); return { deleted: true };
+    }
+    if (parts[2] === 'gifts' && method === 'POST') {
+      const gift = { id: `demo-${newLocalId()}`, priority: 'normal', note: '', special: false, ...body, createdAt: new Date().toISOString() };
+      profile.gifts.push(gift); profile.updatedAt = new Date().toISOString(); saveLocalStore(); return { gift };
+    }
+    if (parts[2] === 'gifts' && parts[3] && method === 'PATCH') {
+      const gift = profile.gifts.find((item) => item.id === parts[3]);
+      if (!gift) throw new Error('No s’ha trobat aquest desig.');
+      Object.assign(gift, body, { updatedAt: new Date().toISOString() }); profile.updatedAt = gift.updatedAt; saveLocalStore(); return { gift };
+    }
+    if (parts[2] === 'gifts' && parts[3] && method === 'DELETE') {
+      profile.gifts = profile.gifts.filter((item) => item.id !== parts[3]); profile.updatedAt = new Date().toISOString(); saveLocalStore(); return { deleted: true };
+    }
+  }
+  throw new Error('Aquesta acció no està disponible.');
+}
+
+async function api(path, options = {}) {
+  return localApi(path, options);
+}
+
+function showStatus(message, kind = '') {
+  const element = $('statusMessage');
+  if (!element) return;
+  element.textContent = message || '';
+  element.className = `status-message${kind ? ` ${kind}` : ''}`;
+}
+function pluralGifts(count) {
+  if (count === 0) return 'Encara sense desitjos';
+  if (count === 1) return '1 desig';
+  return `${count} desitjos`;
+}
+function categoryName(id) { return activeCategories.find((category) => category.id === id)?.name || ''; }
+
+async function loadProfiles({ silent = false } = {}) {
+  if (!silent) showStatus('Carregant les teves cartes…');
+  try {
+    const data = await api('/profiles'); profiles = data.profiles || []; renderProfiles();
+    if (!silent) showStatus('Les cartes d’aquest dispositiu estan disponibles.', 'success');
+  } catch (error) { showStatus(error.message, 'error'); }
+}
+
+function renderProfiles() {
+  const grid = $('profilesGrid');
+  grid.innerHTML = profiles.map((profile) => {
+    const initial = escapeHtml((profile.name || '?').trim().charAt(0).toLocaleUpperCase('ca'));
+    return `<button class="profile-tile" type="button" data-open-profile="${escapeHtml(profile.id)}">
+      <span class="profile-initial">${initial}</span>
+      <span class="profile-info"><strong>${escapeHtml(profile.name)}</strong><span>${escapeHtml(pluralGifts(profile.giftCount || 0))}</span></span>
+      <span class="profile-arrow" aria-hidden="true">›</span>
+    </button>`;
+  }).join('');
+  $('homeEmpty').hidden = profiles.length > 0;
+  $('profileCount').textContent = profiles.length ? `${profiles.length} ${profiles.length === 1 ? 'carta' : 'cartes'} en aquest dispositiu` : '';
+  grid.querySelectorAll('[data-open-profile]').forEach((button) => button.addEventListener('click', () => openProfile(button.dataset.openProfile)));
+}
+
+async function openProfile(id, { silent = false } = {}) {
+  try {
+    const data = await api(`/profiles/${encodeURIComponent(id)}`);
+    activeProfile = data.profile; activeGifts = data.gifts || []; activeCategories = data.categories || [];
+    if (!activeCategories.some((category) => category.id === activeCategoryFilter)) activeCategoryFilter = 'all';
+    $('homeView').hidden = true; $('letterView').hidden = false; renderLetter();
+    if (!silent) window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (error) { if (!silent) showStatus(error.message, 'error'); }
+}
+
+function renderCategoryFilters() {
+  const counts = new Map();
+  activeGifts.forEach((gift) => { if (gift.categoryId) counts.set(gift.categoryId, (counts.get(gift.categoryId) || 0) + 1); });
+  const allCount = activeGifts.length;
+  const uncategorizedCount = activeGifts.filter((gift) => !gift.categoryId).length;
+  const buttons = [
+    `<button class="category-filter${activeCategoryFilter === 'all' ? ' active' : ''}" type="button" data-filter-category="all">Tots <span>${allCount}</span></button>`,
+    ...activeCategories.map((category) => `<button class="category-filter${activeCategoryFilter === category.id ? ' active' : ''}" type="button" data-filter-category="${escapeHtml(category.id)}">${escapeHtml(category.name)} <span>${counts.get(category.id) || 0}</span></button>`),
+    ...(uncategorizedCount ? [`<button class="category-filter${activeCategoryFilter === 'none' ? ' active' : ''}" type="button" data-filter-category="none">Sense categoria <span>${uncategorizedCount}</span></button>`] : [])
+  ];
+  $('categoryFilters').innerHTML = buttons.join('');
+  $('categoryFilters').querySelectorAll('[data-filter-category]').forEach((button) => button.addEventListener('click', () => {
+    activeCategoryFilter = button.dataset.filterCategory; renderLetter();
+  }));
+}
+
+function renderLetter() {
+  if (!activeProfile) return;
+  $('letterTitle').textContent = `Carta de ${activeProfile.name}`;
+  $('letterCount').textContent = pluralGifts(activeGifts.length);
+  $('giftEmpty').hidden = activeGifts.length > 0;
+  $('categoryToolbar').hidden = false;
+  renderCategoryFilters();
+  const filteredGifts = activeGifts.filter((gift) => activeCategoryFilter === 'all'
+    || (activeCategoryFilter === 'none' && !gift.categoryId)
+    || gift.categoryId === activeCategoryFilter);
+  $('giftGrid').hidden = filteredGifts.length === 0;
+  $('giftNoResults').hidden = activeGifts.length === 0 || filteredGifts.length > 0;
+  $('giftGrid').innerHTML = filteredGifts.map(renderGift).join('');
+  $('giftGrid').querySelectorAll('[data-edit-gift]').forEach((button) => button.addEventListener('click', () => openGiftDialog(button.dataset.editGift)));
+  $('giftGrid').querySelectorAll('[data-delete-gift]').forEach((button) => button.addEventListener('click', () => askDeleteGift(button.dataset.deleteGift)));
+  $('giftGrid').querySelectorAll('img[data-fallback]').forEach((image) => image.addEventListener('error', () => {
+    const placeholder = document.createElement('div'); placeholder.className = 'media-placeholder'; placeholder.textContent = '✦'; image.replaceWith(placeholder);
+  }, { once: true }));
+}
+
+function renderGift(gift) {
+  const image = gift.imageData || gift.imageUrl;
+  const media = image ? `<img src="${escapeHtml(image)}" alt="Fotografia de ${escapeHtml(gift.title)}" loading="lazy" data-fallback="true">` : '<div class="media-placeholder" aria-hidden="true">✦</div>';
+  const link = gift.productUrl ? `<a class="gift-link" href="${escapeHtml(gift.productUrl)}" target="_blank" rel="noopener noreferrer">Obrir enllaç</a>` : '';
+  const labels = [];
+  const cat = categoryName(gift.categoryId);
+  if (cat) labels.push(`<span class="gift-tag category-tag">${escapeHtml(cat)}</span>`);
+  if (gift.priority === 'medium') labels.push('<span class="gift-tag priority-medium">Prioritat mitjana</span>');
+  if (gift.priority === 'high') labels.push('<span class="gift-tag priority-high">Prioritat alta</span>');
+  if (gift.special) labels.push('<span class="gift-tag special-tag">✦ Em faria molta il·lusió</span>');
+  const note = gift.note ? `<p class="gift-note">${escapeHtml(gift.note)}</p>` : '';
+  return `<article class="gift-card">
+    <div class="gift-media${image ? '' : ' empty-media'}">${media}</div>
+    <div class="gift-copy"><div class="gift-tags">${labels.join('')}</div><h3>${escapeHtml(gift.title)}</h3>${note}${link}</div>
+    <button class="gift-icon-button gift-edit" type="button" data-edit-gift="${escapeHtml(gift.id)}" aria-label="Editar ${escapeHtml(gift.title)}" title="Editar">✎</button>
+    <button class="gift-icon-button" type="button" data-delete-gift="${escapeHtml(gift.id)}" aria-label="Eliminar ${escapeHtml(gift.title)}" title="Eliminar">×</button>
+  </article>`;
+}
+
+$('openProfileForm').addEventListener('submit', async (event) => {
+  event.preventDefault(); const name = $('profileName').value.trim(); if (!name) return;
+  $('openProfileBtn').disabled = true;
+  try {
+    const result = await api('/profiles', { method: 'POST', body: JSON.stringify({ name }) });
+    $('profileName').value = ''; activeCategoryFilter = 'all'; await loadProfiles({ silent: true }); await openProfile(result.profile.id); showStatus(result.created ? 'Carta creada i desada en aquest dispositiu.' : 'Carta oberta.', 'success');
+  } catch (error) { showStatus(error.message, 'error'); }
+  finally { $('openProfileBtn').disabled = false; }
+});
+
+$('backBtn').addEventListener('click', async () => {
+  activeProfile = null; activeGifts = []; activeCategories = []; activeCategoryFilter = 'all';
+  $('letterView').hidden = true; $('homeView').hidden = false; await loadProfiles({ silent: true }); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('addGiftBtn').addEventListener('click', () => openGiftDialog());
+$('emptyAddGiftBtn').addEventListener('click', () => openGiftDialog());
+$('printBtn').addEventListener('click', () => window.print());
+$('manageCategoriesBtn').addEventListener('click', openCategoryDialog);
+$('giftCategoryManageBtn').addEventListener('click', openCategoryDialog);
+
+function resetImageForm() {
+  selectedImageData = null; existingImageData = null; existingImageUrl = null;
+  $('giftImageFile').value = ''; $('imagePreview').src = ''; $('imagePreview').hidden = true; $('removeImageBtn').hidden = true;
+}
+function fillCategorySelect(selectedId = '') {
+  $('giftCategory').innerHTML = '<option value="">Sense categoria</option>' + activeCategories.map((category) => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.name)}</option>`).join('');
+  $('giftCategory').value = selectedId || '';
+}
+function openGiftDialog(giftId = null) {
+  if (!activeProfile) return;
+  const gift = giftId ? activeGifts.find((item) => item.id === giftId) : null;
+  editingGiftId = giftId; $('giftForm').reset(); resetImageForm();
+  $('giftDialogTitle').textContent = gift ? 'Editar desig' : 'Afegir un desig';
+  $('giftTitle').value = gift?.title || ''; $('giftUrl').value = gift?.productUrl || '';
+  $('giftNote').value = gift?.note || ''; $('giftPriority').value = gift?.priority || 'normal'; $('giftSpecial').checked = Boolean(gift?.special);
+  fillCategorySelect(gift?.categoryId || '');
+  existingImageData = gift?.imageData || null; existingImageUrl = gift?.imageUrl || null;
+  if (existingImageData || existingImageUrl) { $('imagePreview').src = existingImageData || existingImageUrl; $('imagePreview').hidden = false; $('removeImageBtn').hidden = false; }
+  $('giftDialog').showModal(); setTimeout(() => $('giftTitle').focus(), 50);
+}
+
+$('giftImageFile').addEventListener('change', async () => {
+  const file = $('giftImageFile').files?.[0]; if (!file) return;
+  try { selectedImageData = await compressImage(file); $('imagePreview').src = selectedImageData; $('imagePreview').hidden = false; $('removeImageBtn').hidden = false; }
+  catch (error) { showStatus(error.message, 'error'); $('giftImageFile').value = ''; }
+});
+$('removeImageBtn').addEventListener('click', () => {
+  selectedImageData = null; existingImageData = null; existingImageUrl = null; $('giftImageFile').value = ''; $('imagePreview').src = ''; $('imagePreview').hidden = true; $('removeImageBtn').hidden = true;
+});
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) return reject(new Error('Tria una fotografia o una imatge.'));
+    const reader = new FileReader(); reader.onerror = () => reject(new Error('No s’ha pogut llegir la fotografia.'));
+    reader.onload = () => {
+      const image = new Image(); image.onerror = () => reject(new Error('No s’ha pogut obrir aquesta imatge.'));
+      image.onload = () => {
+        let scale = Math.min(1, 900 / Math.max(image.width, image.height)); let quality = 0.68; let dataUrl = '';
+        for (let attempt = 0; attempt < 6; attempt += 1) {
+          const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(image.width * scale)); canvas.height = Math.max(1, Math.round(image.height * scale));
+          canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height); dataUrl = canvas.toDataURL('image/webp', quality);
+          if (dataUrl.length <= 300_000) return resolve(dataUrl); scale *= 0.82; quality = Math.max(0.4, quality - 0.06);
+        }
+        if (dataUrl.length <= 340_000) return resolve(dataUrl); reject(new Error('La imatge pesa massa. Prova’n una de més petita.'));
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+$('giftForm').addEventListener('submit', async (event) => {
+  event.preventDefault(); if (!activeProfile) return;
+  const title = $('giftTitle').value.trim(); const productUrl = $('giftUrl').value.trim();
+  if (!title) return $('giftTitle').focus();
+  if (!validHttpUrl(productUrl)) { showStatus('L’enllaç ha de començar per http:// o https://.', 'error'); return; }
+  const payload = {
+    title, categoryId: $('giftCategory').value || null, note: $('giftNote').value.trim() || null,
+    priority: $('giftPriority').value, special: $('giftSpecial').checked,
+    productUrl: productUrl || null, imageUrl: selectedImageData ? null : existingImageUrl,
+    imageData: selectedImageData || existingImageData || null
+  };
+  $('saveGiftBtn').disabled = true;
+  try {
+    if (editingGiftId) await api(`/profiles/${encodeURIComponent(activeProfile.id)}/gifts/${encodeURIComponent(editingGiftId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
+    else await api(`/profiles/${encodeURIComponent(activeProfile.id)}/gifts`, { method: 'POST', body: JSON.stringify(payload) });
+    $('giftDialog').close(); await loadProfiles({ silent: true }); await openProfile(activeProfile.id, { silent: true }); showStatus('Desig desat.', 'success');
+  } catch (error) { showStatus(error.message, 'error'); }
+  finally { $('saveGiftBtn').disabled = false; }
+});
+
+function openCategoryDialog() { if (!activeProfile) return; renderCategoryManager(); $('categoryDialog').showModal(); }
+function renderCategoryManager() {
+  $('categoryList').innerHTML = activeCategories.length ? activeCategories.map((category) => `<div class="category-manage-row"><span>${escapeHtml(category.name)}</span><div><button class="mini-action" type="button" data-edit-category="${escapeHtml(category.id)}" aria-label="Canviar ${escapeHtml(category.name)}">Editar</button><button class="mini-action danger" type="button" data-delete-category="${escapeHtml(category.id)}" aria-label="Eliminar ${escapeHtml(category.name)}">×</button></div></div>`).join('') : '<p class="category-empty">Encara no has creat cap categoria.</p>';
+  $('categoryList').querySelectorAll('[data-edit-category]').forEach((button) => button.addEventListener('click', () => openEditCategory(button.dataset.editCategory)));
+  $('categoryList').querySelectorAll('[data-delete-category]').forEach((button) => button.addEventListener('click', () => askDeleteCategory(button.dataset.deleteCategory)));
+}
+$('categoryForm').addEventListener('submit', async (event) => {
+  event.preventDefault(); const name = $('categoryName').value.trim(); if (!name || !activeProfile) return;
+  $('saveCategoryBtn').disabled = true;
+  try {
+    await api(`/profiles/${encodeURIComponent(activeProfile.id)}/categories`, { method: 'POST', body: JSON.stringify({ name }) });
+    $('categoryName').value = ''; await reloadActiveProfile(); renderCategoryManager(); showStatus('Categoria creada.', 'success');
+  } catch (error) { $('categoryError').textContent = error.message; }
+  finally { $('saveCategoryBtn').disabled = false; }
+});
+function openEditCategory(categoryId) {
+  const category = activeCategories.find((item) => item.id === categoryId); if (!category) return;
+  editingCategoryId = categoryId; $('editCategoryName').value = category.name; $('editCategoryError').textContent = ''; $('editCategoryDialog').showModal(); setTimeout(() => $('editCategoryName').focus(), 40);
+}
+$('editCategoryForm').addEventListener('submit', async (event) => {
+  event.preventDefault(); if (!editingCategoryId || !activeProfile) return;
+  const name = $('editCategoryName').value.trim(); if (!name) return;
+  $('renameCategoryBtn').disabled = true;
+  try {
+    await api(`/profiles/${encodeURIComponent(activeProfile.id)}/categories/${encodeURIComponent(editingCategoryId)}`, { method: 'PATCH', body: JSON.stringify({ name }) });
+    editingCategoryId = null; $('editCategoryDialog').close(); await reloadActiveProfile(); renderCategoryManager();
+  } catch (error) { $('editCategoryError').textContent = error.message; }
+  finally { $('renameCategoryBtn').disabled = false; }
+});
+$('cancelEditCategoryBtn').addEventListener('click', () => { editingCategoryId = null; $('editCategoryDialog').close(); });
+
+async function reloadActiveProfile() {
+  await loadProfiles({ silent: true });
+  if (activeProfile) await openProfile(activeProfile.id, { silent: true });
+  fillCategorySelect($('giftCategory')?.value || '');
+}
+
+function askDeleteGift(giftId) {
+  const gift = activeGifts.find((item) => item.id === giftId); if (!gift) return;
+  pendingDeleteType = 'gift'; pendingDeleteId = giftId;
+  $('deleteDialogTitle').textContent = 'Eliminar aquest desig?'; $('deleteMessage').textContent = `Vols eliminar «${gift.title}» de la carta?`;
+  $('confirmDeleteBtn').textContent = 'Sí, eliminar'; $('deleteDialog').showModal();
+}
+function askDeleteCategory(categoryId) {
+  const category = activeCategories.find((item) => item.id === categoryId); if (!category) return;
+  pendingDeleteType = 'category'; pendingDeleteId = categoryId;
+  $('deleteDialogTitle').textContent = 'Eliminar aquesta categoria?'; $('deleteMessage').textContent = `Vols eliminar «${category.name}»? Els desitjos es conservaran, però quedaran sense categoria.`;
+  $('confirmDeleteBtn').textContent = 'Sí, eliminar'; $('deleteDialog').showModal();
+}
+$('cancelDeleteBtn').addEventListener('click', () => { pendingDeleteId = null; $('deleteDialog').close(); });
+$('confirmDeleteBtn').addEventListener('click', async () => {
+  if (!activeProfile || !pendingDeleteId) return;
+  const id = pendingDeleteId; $('confirmDeleteBtn').disabled = true;
+  try {
+    if (pendingDeleteType === 'category') {
+      await api(`/profiles/${encodeURIComponent(activeProfile.id)}/categories/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (activeCategoryFilter === id) activeCategoryFilter = 'all';
+      pendingDeleteId = null; $('deleteDialog').close(); await reloadActiveProfile(); renderCategoryManager(); showStatus('Categoria eliminada. Els desitjos s’han conservat.', 'success');
+    } else {
+      await api(`/profiles/${encodeURIComponent(activeProfile.id)}/gifts/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      pendingDeleteId = null; $('deleteDialog').close(); await loadProfiles({ silent: true }); await openProfile(activeProfile.id, { silent: true }); showStatus('Desig eliminat.', 'success');
+    }
+  } catch (error) { showStatus(error.message, 'error'); }
+  finally { $('confirmDeleteBtn').disabled = false; }
+});
+
+document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => $(button.dataset.close).close()));
+
+// Aquesta versió és local: no consulta cap API ni sincronitza amb altres dispositius.
+document.documentElement.dataset.storage = 'local';
+loadProfiles();
+
+// Dona un nom útil al PDF desat des del menú d'impressió del navegador.
+let previousDocumentTitle = document.title;
+let previousPrintFilter = null;
+window.addEventListener('beforeprint', () => {
+  previousDocumentTitle = document.title;
+  if (activeProfile) {
+    document.title = `Carta de ${activeProfile.name} · Reis d’Orient`;
+    previousPrintFilter = activeCategoryFilter;
+    activeCategoryFilter = 'all';
+    renderLetter();
+  }
+});
+window.addEventListener('afterprint', () => {
+  document.title = previousDocumentTitle;
+  if (previousPrintFilter !== null && activeProfile) {
+    activeCategoryFilter = previousPrintFilter;
+    previousPrintFilter = null;
+    renderLetter();
+  }
+});
+
+
 </script>
 </body>
 </html>
